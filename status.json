@@ -1,31 +1,30 @@
 {
- "date": "2026-12-18 17:58",
- "fetched": 1647,
- "deduped": 1233,
- "alive": 1058,
- "kept": 73,
+ "date": "2026-12-19 00:03",
+ "fetched": 1701,
+ "deduped": 1246,
+ "alive": 1057,
+ "kept": 71,
  "grades": {
-  "C": 48,
+  "C": 50,
   "A": 11,
-  "B": 14
+  "B": 10
  },
  "regions": {
   "HK": 8,
-  "TW": 9,
+  "TW": 7,
   "JP": 12,
-  "TH": 4,
+  "TH": 5,
   "GB": 4,
   "US": 16,
-  "KR": 1,
+  "KR": 2,
   "SG": 12,
-  "AE": 1,
+  "OTHER": 1,
   "AU": 1,
-  "BE": 3,
-  "CA": 2
+  "BE": 3
  },
  "sources": {
   "lemonnova": 213,
-  "f0rc3run": 626,
+  "f0rc3run": 680,
   "free18": 517,
   "jiedianshouce": 20,
   "shaoyouvip": 13,
