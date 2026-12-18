@@ -2,8 +2,9 @@ name: update
 
 on:
   schedule:
-    # 22:17 UTC = 06:17 Beijing, fresh config ready in the morning.
-    - cron: "17 22 * * *"
+    # 01:00 UTC = 09:00 Beijing; 10:00 UTC = 18:00 Beijing.
+    - cron: "0 1 * * *"
+    - cron: "0 10 * * *"
   workflow_dispatch:
 
 permissions:
