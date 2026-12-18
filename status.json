@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-18 13:45",
+ "fetched": 1647,
+ "deduped": 1233,
+ "alive": 1072,
+ "kept": 72,
+ "grades": {
+  "A": 13,
+  "C": 48,
+  "B": 11
+ },
+ "regions": {
+  "HK": 8,
+  "TW": 8,
+  "JP": 12,
+  "TH": 5,
+  "GB": 4,
+  "US": 16,
+  "KR": 2,
+  "SG": 12,
+  "AE": 1,
+  "AU": 1,
+  "BE": 3
+ },
+ "sources": {
+  "lemonnova": 213,
+  "f0rc3run": 626,
+  "free18": 517,
+  "jiedianshouce": 20,
+  "shaoyouvip": 13,
+  "xrayvip": 116,
+  "vless-app": 110,
+  "zhuhaiuk": 32
+ }
+}
