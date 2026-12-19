@@ -53,6 +53,8 @@ SOURCES = [
     ("passionsu", "https://raw.githubusercontent.com/passionsu-su/free-nodes/main/clashmi/clashmi.yaml"),
     ("awesome-vpn", "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/clash.yaml"),
     ("proxypool", "https://proxypool.link/clash/proxies"),
+    ("clashfree", "https://clashfree.cc/sub/clash.yaml"),
+    ("freenode", "https://freenode.biz/api/featured?format=clash"),
 ]
 
 REGION_PATTERNS = [
