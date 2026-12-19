@@ -52,6 +52,7 @@ SOURCES = [
     ("haiwanai", "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.yaml"),
     ("passionsu", "https://raw.githubusercontent.com/passionsu-su/free-nodes/main/clashmi/clashmi.yaml"),
     ("awesome-vpn", "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/clash.yaml"),
+    ("proxypool", "https://proxypool.link/clash/proxies"),
 ]
 
 REGION_PATTERNS = [
