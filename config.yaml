@@ -1,5 +1,5 @@
-# Updated 2026-12-19 17:59 (Beijing) | fetched 3136 deduped 1659 alive 1426 kept 71
-# Grades: A=13 B=16 C=42 | A/B in AI group, C daily only
+# Updated 2026-12-20 05:50 (Beijing) | fetched 3414 deduped 1788 alive 1567 kept 73
+# Grades: A=11 B=13 C=49 | A/B in AI group, C daily only
 mixed-port: 7890
 allow-lan: false
 mode: rule
@@ -19,6 +19,14 @@ dns:
     geoip: true
     geoip-code: CN
 proxies:
+- server: er8u54dh.df6h451rh.xin
+  port: 443
+  type: anytls
+  password: 2902c46c8493
+  udp: true
+  sni: px.ads.linkedin.com
+  skip-cert-verify: true
+  name: '[A] 台湾 10+MB/s 9e668f'
 - type: anytls
   server: rtifgjdr.df6h451rh.xin
   port: 443
@@ -28,16 +36,12 @@ proxies:
   sni: docs.microsoft.com
   skip-cert-verify: true
   name: '[A] 台湾 10+MB/s 60b3b6'
-- type: anytls
-  server: mfjh645drfj1dr6j5.df6h451rh.xin
-  port: 443
-  password: 0324fbc29561
-  tls: true
-  servername: px.ads.linkedin.com
-  sni: px.ads.linkedin.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  name: '[A] 台湾 6-10MB/s 71ea94'
+- password: '6666'
+  port: 6666
+  server: 8.210.222.7
+  type: socks5
+  username: '6666'
+  name: '[C] 香港 3-6MB/s 5cc06d'
 - port: 443
   server: 14.137.237.91
   skip-cert-verify: true
@@ -179,7 +183,7 @@ proxies:
   password: 2902c46c8493
   sni: images.ctfassets.net
   skip-cert-verify: true
-  name: '[A] 香港 1-3MB/s 9deaae'
+  name: '[C] 香港 1-3MB/s 9deaae'
 - type: socks5
   server: 103.248.150.166
   port: 42000
@@ -459,114 +463,93 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: true
   name: '[B] 美国 1-3MB/s 0d7a5d'
-- name: '[C] 🇹🇼 TW · Taipei · Shadowsocks · 285ms | 502'
-  type: ss
-  server: 136.176.200.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[C] 🇹🇼 TW · Taipei · Shadowsocks · 289ms | 509'
+- name: '[C] 🇹🇼 TW · Taipei · Shadowsocks · 188ms | 111'
   type: ss
   server: 136.176.200.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[A] 🇯🇵 JP · Tokyo · Shadowsocks · 327ms | 543'
+- name: '[C] 🇹🇼 TW · Taipei · Shadowsocks · 191ms | 118'
   type: ss
-  server: 163.8.44.18
+  server: 136.176.200.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 331ms | 547'
+- name: '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 205ms | 129'
+  type: ss
+  server: 8.216.9.41
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 206ms | 133'
+  type: ss
+  server: 47.74.0.207
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 206ms | 134'
   type: ss
   server: 8.209.222.150
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 333ms | 550'
+- name: '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 207ms | 136'
   type: ss
-  server: 47.245.40.193
+  server: 8.216.9.217
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 333ms | 551'
+- name: '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 207ms | 137'
   type: ss
-  server: 8.209.199.75
+  server: 8.216.18.189
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 333ms | 552'
+- name: '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 208ms | 138'
+  type: ss
+  server: 8.209.249.205
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 208ms | 139'
   type: ss
   server: 47.91.15.175
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 334ms | 553'
+- name: '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 208ms | 140'
   type: ss
-  server: 8.216.18.167
+  server: 8.216.5.230
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 334ms | 554'
+- name: '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 208ms | 141'
   type: ss
-  server: 8.216.4.146
+  server: 8.209.196.11
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 334ms | 555'
+- name: '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 208ms | 142'
   type: ss
-  server: 47.74.27.11
+  server: 8.216.11.25
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 335ms | 558'
-  type: ss
-  server: 47.245.32.129
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 335ms | 559'
-  type: ss
-  server: 47.91.16.50
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[C] 🇭🇰 HK · Hong Kong · Shadowsocks · 429ms | 636'
-  type: ss
-  server: 151.247.44.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[C] 🇭🇰 HK · Hong Kong · Shadowsocks · 436ms | 641'
-  type: ss
-  server: 151.247.44.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[C] 🇭🇰 HK · Hong Kong · Shadowsocks · 442ms | 645'
-  type: ss
-  server: 187.54.52.254
-  port: 30115
-  cipher: 2022-blake3-aes-256-gcm
-  password: bm0OMtdY8v/SOYzAqxukrpdVELY5HyuGwyw5kc4MsDI=
-  udp: true
-- name: '[C] 🇭🇰 HK · Hong Kong · Vmess · 645ms | 677'
+- name: '[C] 🇹🇼 TW · Taipei · Vmess · 308ms | 287'
   type: vmess
-  server: 151.247.44.6
+  server: 136.176.200.15
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -574,9 +557,19 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[C] 🇭🇰 HK · Hong Kong · Vmess · 657ms | 679'
+- name: '[C] 🇹🇼 TW · Taipei · Vmess · 312ms | 318'
   type: vmess
-  server: 151.247.44.17
+  server: 136.176.200.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[C] 🇹🇼 TW · Taipei · Vmess · 321ms | 390'
+  type: vmess
+  server: 136.176.200.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -584,31 +577,54 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[C] 🇭🇰 HK · Hong Kong · Vmess · 658ms | 680'
+- name: '[C] 🇭🇰 HK · Hong Kong · Shadowsocks · 322ms | 402'
+  type: ss
+  server: 187.54.52.254
+  port: 30115
+  cipher: 2022-blake3-aes-256-gcm
+  password: bm0OMtdY8v/SOYzAqxukrpdVELY5HyuGwyw5kc4MsDI=
+  udp: true
+- name: '[C] 🇭🇰 HK · Hong Kong · Shadowsocks · 324ms | 414'
+  type: ss
+  server: 151.247.44.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[A] 🇭🇰 HK · Hong Kong · Shadowsocks · 327ms | 441'
+  type: ss
+  server: 38.207.142.92
+  port: 3443
+  cipher: chacha20-ietf-poly1305
+  password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
+  udp: true
+- name: '[C] 🇭🇰 HK · Hong Kong · Shadowsocks · 329ms | 455'
+  type: ss
+  server: 151.247.44.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[C] 🇭🇰 HK · Hong Kong · Vmess · 494ms | 708'
   type: vmess
-  server: 151.247.44.15
+  server: 151.247.44.6
   port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: none
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[C] 🇭🇰 HK · Hong Kong · Vmess · 503ms | 736'
+  type: vmess
+  server: 87.83.171.8
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[C] 🇭🇰 HK · Hong Kong · Trojan · 665ms | 681'
-  type: trojan
-  server: 185.14.47.138
-  port: 443
-  password: UX82473651
-  udp: true
-  sni: peaceful-lamprey.otter826.click
-- name: '[A] TW - zhuhai.uk'
-  type: anytls
-  server: a54ge.df6h451rh.xin
-  port: 443
-  password: 0324fbc29561
-  udp: true
-  sni: docs.microsoft.com
-  skip-cert-verify: true
 proxy-groups:
 - name: 节点选择
   type: select
@@ -624,8 +640,8 @@ proxy-groups:
 - name: AI-固定优选
   type: select
   proxies:
+  - '[A] 台湾 10+MB/s 9e668f'
   - '[A] 台湾 10+MB/s 60b3b6'
-  - '[A] 台湾 6-10MB/s 71ea94'
   - '[B] 新加坡 3-6MB/s 4b5fec'
   - '[A] 台湾 3-6MB/s 909a8d'
   - '[A] 台湾 3-6MB/s 79cc83'
@@ -641,17 +657,13 @@ proxy-groups:
   - '[B] 美国 1-3MB/s 8303a4'
   - '[B] 美国 1-3MB/s 3c7f56'
   - '[B] 美国 1-3MB/s 0d7a5d'
-  - '[A] 🇯🇵 JP · Tokyo · Shadowsocks · 327ms | 543'
-  - '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 331ms | 547'
-  - '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 333ms | 551'
-  - '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 334ms | 555'
-  - '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 335ms | 558'
-  - '[A] TW - zhuhai.uk'
+  - '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 206ms | 134'
 - name: 日常-自动最快
   type: url-test
   proxies:
+  - '[A] 台湾 10+MB/s 9e668f'
   - '[A] 台湾 10+MB/s 60b3b6'
-  - '[A] 台湾 6-10MB/s 71ea94'
+  - '[C] 香港 3-6MB/s 5cc06d'
   - '[C] 日本 3-6MB/s f9db21'
   - '[B] 新加坡 3-6MB/s 4b5fec'
   - '[C] 新加坡 3-6MB/s a11797'
@@ -668,7 +680,7 @@ proxy-groups:
   - '[C] 泰国 3-6MB/s 613533'
   - '[C] 美国 3-6MB/s 7e6d95'
   - '[C] 美国 3-6MB/s 853b03'
-  - '[A] 香港 1-3MB/s 9deaae'
+  - '[C] 香港 1-3MB/s 9deaae'
   - '[C] 日本 1-3MB/s 2e9ac4'
   - '[C] 新加坡 1-3MB/s 34cd06'
   - '[C] 新加坡 1-3MB/s df9b4b'
@@ -701,26 +713,27 @@ proxy-groups:
   - '[B] 美国 1-3MB/s 8303a4'
   - '[B] 美国 1-3MB/s 3c7f56'
   - '[B] 美国 1-3MB/s 0d7a5d'
-  - '[C] 🇹🇼 TW · Taipei · Shadowsocks · 285ms | 502'
-  - '[C] 🇹🇼 TW · Taipei · Shadowsocks · 289ms | 509'
-  - '[A] 🇯🇵 JP · Tokyo · Shadowsocks · 327ms | 543'
-  - '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 331ms | 547'
-  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 333ms | 550'
-  - '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 333ms | 551'
-  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 333ms | 552'
-  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 334ms | 553'
-  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 334ms | 554'
-  - '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 334ms | 555'
-  - '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 335ms | 558'
-  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 335ms | 559'
-  - '[C] 🇭🇰 HK · Hong Kong · Shadowsocks · 429ms | 636'
-  - '[C] 🇭🇰 HK · Hong Kong · Shadowsocks · 436ms | 641'
-  - '[C] 🇭🇰 HK · Hong Kong · Shadowsocks · 442ms | 645'
-  - '[C] 🇭🇰 HK · Hong Kong · Vmess · 645ms | 677'
-  - '[C] 🇭🇰 HK · Hong Kong · Vmess · 657ms | 679'
-  - '[C] 🇭🇰 HK · Hong Kong · Vmess · 658ms | 680'
-  - '[C] 🇭🇰 HK · Hong Kong · Trojan · 665ms | 681'
-  - '[A] TW - zhuhai.uk'
+  - '[C] 🇹🇼 TW · Taipei · Shadowsocks · 188ms | 111'
+  - '[C] 🇹🇼 TW · Taipei · Shadowsocks · 191ms | 118'
+  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 205ms | 129'
+  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 206ms | 133'
+  - '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 206ms | 134'
+  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 207ms | 136'
+  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 207ms | 137'
+  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 208ms | 138'
+  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 208ms | 139'
+  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 208ms | 140'
+  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 208ms | 141'
+  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 208ms | 142'
+  - '[C] 🇹🇼 TW · Taipei · Vmess · 308ms | 287'
+  - '[C] 🇹🇼 TW · Taipei · Vmess · 312ms | 318'
+  - '[C] 🇹🇼 TW · Taipei · Vmess · 321ms | 390'
+  - '[C] 🇭🇰 HK · Hong Kong · Shadowsocks · 322ms | 402'
+  - '[C] 🇭🇰 HK · Hong Kong · Shadowsocks · 324ms | 414'
+  - '[A] 🇭🇰 HK · Hong Kong · Shadowsocks · 327ms | 441'
+  - '[C] 🇭🇰 HK · Hong Kong · Shadowsocks · 329ms | 455'
+  - '[C] 🇭🇰 HK · Hong Kong · Vmess · 494ms | 708'
+  - '[C] 🇭🇰 HK · Hong Kong · Vmess · 503ms | 736'
   url: https://www.gstatic.com/generate_204
   interval: 600
   tolerance: 80
@@ -771,16 +784,16 @@ proxy-groups:
   proxies:
   - '[C] 日本 3-6MB/s f9db21'
   - '[C] 日本 1-3MB/s 2e9ac4'
-  - '[A] 🇯🇵 JP · Tokyo · Shadowsocks · 327ms | 543'
-  - '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 331ms | 547'
-  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 333ms | 550'
-  - '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 333ms | 551'
-  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 333ms | 552'
-  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 334ms | 553'
-  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 334ms | 554'
-  - '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 334ms | 555'
-  - '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 335ms | 558'
-  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 335ms | 559'
+  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 205ms | 129'
+  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 206ms | 133'
+  - '[B] 🇯🇵 JP · Tokyo · Shadowsocks · 206ms | 134'
+  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 207ms | 136'
+  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 207ms | 137'
+  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 208ms | 138'
+  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 208ms | 139'
+  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 208ms | 140'
+  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 208ms | 141'
+  - '[C] 🇯🇵 JP · Tokyo · Shadowsocks · 208ms | 142'
   url: https://www.gstatic.com/generate_204
   interval: 600
   tolerance: 80
@@ -788,13 +801,15 @@ proxy-groups:
 - name: 台湾-自动
   type: url-test
   proxies:
+  - '[A] 台湾 10+MB/s 9e668f'
   - '[A] 台湾 10+MB/s 60b3b6'
-  - '[A] 台湾 6-10MB/s 71ea94'
   - '[A] 台湾 3-6MB/s 909a8d'
   - '[A] 台湾 3-6MB/s 79cc83'
-  - '[C] 🇹🇼 TW · Taipei · Shadowsocks · 285ms | 502'
-  - '[C] 🇹🇼 TW · Taipei · Shadowsocks · 289ms | 509'
-  - '[A] TW - zhuhai.uk'
+  - '[C] 🇹🇼 TW · Taipei · Shadowsocks · 188ms | 111'
+  - '[C] 🇹🇼 TW · Taipei · Shadowsocks · 191ms | 118'
+  - '[C] 🇹🇼 TW · Taipei · Vmess · 308ms | 287'
+  - '[C] 🇹🇼 TW · Taipei · Vmess · 312ms | 318'
+  - '[C] 🇹🇼 TW · Taipei · Vmess · 321ms | 390'
   url: https://www.gstatic.com/generate_204
   interval: 600
   tolerance: 80
@@ -802,14 +817,14 @@ proxy-groups:
 - name: 香港-自动
   type: url-test
   proxies:
-  - '[A] 香港 1-3MB/s 9deaae'
-  - '[C] 🇭🇰 HK · Hong Kong · Shadowsocks · 429ms | 636'
-  - '[C] 🇭🇰 HK · Hong Kong · Shadowsocks · 436ms | 641'
-  - '[C] 🇭🇰 HK · Hong Kong · Shadowsocks · 442ms | 645'
-  - '[C] 🇭🇰 HK · Hong Kong · Vmess · 645ms | 677'
-  - '[C] 🇭🇰 HK · Hong Kong · Vmess · 657ms | 679'
-  - '[C] 🇭🇰 HK · Hong Kong · Vmess · 658ms | 680'
-  - '[C] 🇭🇰 HK · Hong Kong · Trojan · 665ms | 681'
+  - '[C] 香港 3-6MB/s 5cc06d'
+  - '[C] 香港 1-3MB/s 9deaae'
+  - '[C] 🇭🇰 HK · Hong Kong · Shadowsocks · 322ms | 402'
+  - '[C] 🇭🇰 HK · Hong Kong · Shadowsocks · 324ms | 414'
+  - '[A] 🇭🇰 HK · Hong Kong · Shadowsocks · 327ms | 441'
+  - '[C] 🇭🇰 HK · Hong Kong · Shadowsocks · 329ms | 455'
+  - '[C] 🇭🇰 HK · Hong Kong · Vmess · 494ms | 708'
+  - '[C] 🇭🇰 HK · Hong Kong · Vmess · 503ms | 736'
   url: https://www.gstatic.com/generate_204
   interval: 600
   tolerance: 80
