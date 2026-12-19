@@ -49,6 +49,9 @@ SOURCES = [
     ("xrayvip", "https://www.xrayvip.com/free.yaml"),
     ("vless-app", "https://sod2.psjch.xyz/yaml/free.yaml"),
     ("zhuhaiuk", "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml"),
+    ("haiwanai", "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.yaml"),
+    ("passionsu", "https://raw.githubusercontent.com/passionsu-su/free-nodes/main/clashmi/clashmi.yaml"),
+    ("awesome-vpn", "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/clash.yaml"),
 ]
 
 REGION_PATTERNS = [
