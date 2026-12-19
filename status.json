@@ -1,25 +1,25 @@
 {
- "date": "2026-12-19 17:37",
- "fetched": 3048,
- "deduped": 1590,
- "alive": 1396,
- "kept": 69,
+ "date": "2026-12-19 17:59",
+ "fetched": 3136,
+ "deduped": 1659,
+ "alive": 1426,
+ "kept": 71,
  "grades": {
-  "A": 11,
-  "C": 43,
-  "B": 15
+  "A": 13,
+  "C": 42,
+  "B": 16
  },
  "regions": {
-  "TW": 5,
-  "HK": 8,
+  "TW": 7,
   "JP": 12,
   "SG": 12,
   "NL": 1,
-  "TH": 7,
+  "TH": 8,
   "US": 15,
   "GB": 5,
+  "HK": 8,
   "AU": 2,
-  "BE": 2
+  "BE": 1
  },
  "sources": {
   "lemonnova": 265,
@@ -33,6 +33,8 @@
   "haiwanai": 160,
   "passionsu": 841,
   "awesome-vpn": 20,
-  "proxypool": 217
+  "proxypool": 208,
+  "clashfree": 60,
+  "freenode": 37
  }
 }
