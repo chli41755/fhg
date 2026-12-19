@@ -2,9 +2,9 @@ name: update
 
 on:
   schedule:
-    # 01:00 UTC = 09:00 Beijing; 10:00 UTC = 18:00 Beijing.
-    - cron: "0 1 * * *"
-    - cron: "0 10 * * *"
+    # 19:00 UTC = 03:00 Beijing; 04:00 UTC = 12:00 Beijing. Triggered early to offset GitHub schedule delay.
+    - cron: "0 19 * * *"
+    - cron: "0 4 * * *"
   workflow_dispatch:
 
 permissions:
