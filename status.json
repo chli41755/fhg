@@ -1,23 +1,24 @@
 {
- "date": "2026-12-21 19:42",
- "fetched": 2899,
- "deduped": 1647,
- "alive": 1425,
+ "date": "2026-12-21 20:35",
+ "fetched": 2870,
+ "deduped": 1632,
+ "alive": 1406,
  "kept": 68,
  "grades": {
   "C": 53,
-  "A": 5,
-  "B": 10
+  "A": 6,
+  "B": 9
  },
  "regions": {
   "SG": 12,
   "TW": 4,
+  "NL": 1,
   "TH": 2,
   "GB": 6,
   "JP": 12,
   "AU": 2,
   "BE": 5,
-  "CA": 3,
+  "CA": 2,
   "US": 14,
   "HK": 8
  },
@@ -26,7 +27,7 @@
   "f0rc3run": 812,
   "free18": 4,
   "jiedianshouce": 20,
-  "shaoyouvip": 38,
+  "shaoyouvip": 9,
   "xrayvip": 302,
   "vless-app": 110,
   "zhuhaiuk": 30,
