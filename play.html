@@ -1929,6 +1929,118 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
     white-space:normal;overflow-wrap:anywhere;text-align:center}
 }
 
+/* ===== 整体布局轮：1890x1080 实测骨架（原创实现） =====
+   顶栏92；内容 y108-1055（高947），外距28、顶距16、底距25。
+   备餐 722 + 35 + 1077；营业 522 + 28 + 577 + 28 + 679。
+   栏宽用同数值 fr 轨道：1890宽时与实测像素逐项相等，窄屏等比收缩不溢出。 */
+@media(min-width:761px){
+  html,body{height:100dvh;overflow:hidden}
+  body{margin:0;background:#FFF6EC;color:#40251A}
+  /* 顶栏：左右28，菜单/设置64圆角16，中间大面积留空 */
+  .top.hud{height:92px!important;min-height:92px!important;box-sizing:border-box;
+    display:flex;align-items:center;gap:16px;padding:0 28px!important;flex-wrap:nowrap;
+    background:#57182B!important;border:0!important;box-shadow:none!important;color:#FFF3DC}
+  .hud-left,.hud-right{display:flex;align-items:center;gap:16px;padding:0!important;
+    flex:0 0 auto;min-width:0;flex-wrap:nowrap}
+  .hud-spacer{flex:1 1 55%;min-width:0}
+  .hud-menu,.top.hud .hud-set{width:64px;height:64px;flex:0 0 64px;min-height:64px;
+    display:inline-flex;align-items:center;justify-content:center;padding:0!important;
+    border-radius:16px!important;border:1.5px solid rgba(255,243,220,.28)!important;
+    background:rgba(255,243,220,.12)!important;color:#FFF3DC!important;
+    font-size:30px;line-height:1;box-shadow:none!important;cursor:pointer}
+  .hud-menu:hover,.top.hud .hud-set:hover{background:rgba(255,243,220,.22)!important}
+  .top.hud .brand{font-size:24px!important;line-height:1.15;font-weight:900;color:#FFF3DC;
+    white-space:nowrap;letter-spacing:0}
+  .top.hud .hud-day{font-size:18px!important;line-height:1.2;font-weight:800;color:#FFF3DC;
+    background:transparent!important;padding:0!important;white-space:nowrap}
+  .top.hud .hud-clock{height:48px;display:inline-flex;align-items:center;padding:0 20px!important;
+    border-radius:999px;background:rgba(255,243,220,.14);color:#FFC93C!important;
+    font-size:22px!important;line-height:1;font-weight:900;white-space:nowrap}
+  .top.hud .hud-clock.urgent{background:#D93A2B!important;color:#fff!important}
+  .top.hud .hud-chip{background:transparent!important;padding:0!important;border-radius:0;
+    white-space:nowrap;line-height:1.15}
+  .top.hud .hud-rep{font-size:20px!important;font-weight:900;color:#FFF3DC!important}
+  .top.hud .hud-money{font-size:28px!important;font-weight:900;color:#FFC93C!important}
+  body.sys-open #sec-sys,body.sys-open #sec-sys[hidden]{top:108px;right:28px}
+
+  /* 内容骨架：947高，备餐两栏 / 营业三栏等高同底 */
+  .layout.shell{width:100%!important;max-width:none!important;margin:0!important;
+    height:calc(100dvh - 92px)!important;box-sizing:border-box;
+    padding:16px 28px 25px!important;align-items:stretch!important;
+    grid-template-rows:minmax(0,1fr)!important}
+  body.phase-prep .layout.shell{
+    grid-template-columns:minmax(0,722fr) minmax(0,1077fr)!important;
+    column-gap:35px!important;row-gap:0!important}
+  body.phase-service .layout.shell,body.phase-closing .layout.shell{
+    grid-template-columns:minmax(0,522fr) minmax(0,577fr) minmax(0,679fr)!important;
+    column-gap:28px!important;row-gap:0!important}
+  .stage,.work{height:100%!important;min-height:0!important;min-width:0}
+
+  /* 备餐左栏：260/52/175(图135)/245/提示+77，滚动且按钮吸底 */
+  body.phase-prep .stage{display:flex!important;flex-direction:column;gap:14px!important;
+    overflow-y:auto!important;overflow-x:hidden!important;padding:0!important}
+  body.phase-prep .sign-card{height:260px!important;min-height:260px!important;flex:0 0 260px!important}
+  body.phase-prep .sign-actions{height:52px!important;flex:0 0 52px!important}
+  body.phase-prep .scene{height:175px!important;flex:0 0 175px!important}
+  body.phase-prep .scene-svg{width:175px;height:135px;margin:20px auto}
+  body.phase-prep .day-card{height:245px!important;min-height:245px!important;flex:0 0 245px!important}
+  body.phase-prep .prep-footer{position:sticky!important;bottom:0;margin-top:auto!important}
+  body.phase-prep .prep-open{height:77px!important;min-height:77px!important}
+
+  /* 备餐右栏1077：整块大卡947，页签与当前面板都在卡内 */
+  body.phase-prep .work{display:flex!important;flex-direction:column;gap:16px;
+    overflow:hidden!important;background:#FFFDF8;border:1.5px solid #E8CDB8;
+    border-radius:20px;padding:24px;box-sizing:border-box}
+  body.phase-prep .work-nav{flex:0 0 auto}
+  body.phase-prep .work .tab-panel{flex:1 1 auto;min-height:0;overflow-y:auto;
+    background:transparent!important;border:0!important;box-shadow:none!important;
+    border-radius:0;padding:0!important}
+  body.phase-prep .work .tab-panel[hidden]{display:none!important}
+
+  /* 营业左栏：街道动图大框490（点餐条目叠图、收入条在框底）
+     → 事件48 → 当前订单票287 → 底部工具80，间距14，合计947 */
+  body.phase-service .stage,body.phase-closing .stage{
+    display:grid!important;grid-template-rows:minmax(0,490fr) 48px 381px;
+    gap:14px!important;overflow:hidden!important;padding:0!important}
+  body.phase-service .scene,body.phase-closing .scene{
+    display:grid!important;grid-template-rows:auto minmax(0,1fr) 63px;
+    min-height:0!important;height:auto!important;border-radius:20px!important;
+    padding:14px 17px!important;overflow:hidden;position:relative}
+  body.phase-service .customers,body.phase-closing .customers{
+    display:flex!important;flex-direction:column;justify-content:flex-end;
+    gap:10px;min-height:0!important;margin-bottom:10px;overflow:hidden!important}
+  .cust.queue-capsule,body.phase-service .cust.queue-capsule,body.phase-closing .cust.queue-capsule{
+    flex:0 1 48px!important;height:48px!important;max-height:48px!important;min-height:0!important}
+  body.phase-service .service-summary,body.phase-closing .service-summary{
+    height:63px!important;min-height:63px!important;margin:0!important;align-self:end}
+  body.phase-service .event-banner,body.phase-closing .event-banner{
+    height:48px!important;min-height:48px!important}
+  body.phase-service .stage-block,body.phase-closing .stage-block{
+    display:grid!important;grid-template-rows:287px 80px;gap:14px;
+    height:381px!important;min-height:381px!important;overflow:hidden!important}
+  body.phase-service .ticket,body.phase-closing .ticket{
+    height:287px!important;min-height:287px!important}
+  body.phase-service .tool-row,body.phase-closing .tool-row{
+    height:80px!important;min-height:80px!important}
+
+  /* 营业中577 / 右679：等高947大卡，圆角20、内距24 */
+  body.phase-service .work,body.phase-closing .work{display:contents!important}
+  body.phase-service #sec-cook,body.phase-closing #sec-cook,
+  body.phase-service #sec-pantry,body.phase-closing #sec-pantry{
+    height:100%!important;max-height:none!important;min-height:0!important;min-width:0;
+    box-sizing:border-box;border-radius:20px!important;padding:24px!important;
+    background:#FFFDF8!important;border:1.5px solid #E8CDB8;
+    display:flex!important;flex-direction:column;overflow:hidden!important}
+  body.phase-service .pantry-main,body.phase-closing .pantry-main{
+    flex:1 1 auto;min-height:0}
+}
+/* 1890宽时固定像素轨道，与实测逐项相等 */
+@media(min-width:1890px){
+  body.phase-prep .layout.shell{grid-template-columns:722px 1077px!important}
+  body.phase-service .layout.shell,body.phase-closing .layout.shell{
+    grid-template-columns:522px 577px 679px!important}
+}
+
 </style>
 </head>
 <body>
@@ -3080,19 +3192,21 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
     // 设置按钮会在手指下被换掉，点击被吃掉（用户反馈点了没反应）。
     var hudEl=$('hud'), clockTxt=(S.phase==='service' ? '⏱️ 营业中 ' + fmtTime(S.timeLeft) : S.phase==='closing' ? '⏱️ 收尾 ' + fmtTime(S.closingLeft) + ' · 还剩 ' + S.customers.length + ' 单' : '备餐中');
     if(hudEl.querySelector('.hud-set')){
-      hudEl.querySelector('.brand').textContent='🌶️ '+S.shopName;hudEl.querySelector('.hud-day').textContent='第 ' + S.day + ' 天';
+      hudEl.querySelector('.brand').textContent=S.shopName;hudEl.querySelector('.hud-day').textContent='第 ' + S.day + ' 天';
       var clk=hudEl.querySelector('.hud-clock'); clk.textContent=clockTxt; clk.classList.toggle('urgent',S.phase==='closing');
       hudEl.querySelector('.hud-rep').textContent='⭐ ' + (S.rep / 20).toFixed(1);
       hudEl.querySelector('.hud-money').textContent='🪙 ¥' + S.money;
     } else {
       hudEl.innerHTML =
-      '<div class="hud-left"><span class="brand">🌶️ '+S.shopName+'</span>' +
+      '<div class="hud-left"><button type="button" class="hud-menu" data-hud-menu title="菜单" aria-label="菜单">☰</button>' +
+      '<span class="brand">'+S.shopName+'</span>' +
       '<span class="hud-day">第 ' + S.day + ' 天</span>' +
       '<span class="hud-clock' + (S.phase==='closing'?' urgent':'') + '">' + clockTxt + '</span></div>' +
+      '<div class="hud-spacer" aria-hidden="true"></div>' +
       '<div class="hud-right">' +
       '<span class="hud-chip gold hud-rep">⭐ ' + (S.rep / 20).toFixed(1) + '</span>' +
       '<span class="hud-chip gold hud-money">🪙 ¥' + S.money + '</span>' +
-      '<button type="button" class="hud-chip hud-set" data-work-tab="sec-sys" title="存档与设置">⚙️ 设置</button></div>';
+      '<button type="button" class="hud-set" data-work-tab="sec-sys" title="存档与设置" aria-label="存档与设置">⚙️</button></div>';
     }
     // 营业结束回备餐时，设置浮层收起并切到存档设置选项卡，不留悬空浮层
     if(S.phase!=='service'&&S.phase!=='closing'&&document.body.classList.contains('sys-open')){
@@ -3140,7 +3254,7 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
         return '<button class="cust queue-capsule' + (c.id === S.selId ? ' sel' : '') + (pct<30?' urgent':'') + (isNew?' enter':'') + '" data-cust="' + c.id + '">' +
           '<span class="face">' + avatarSvg(c.id*37+(c.regularId?c.regularId.charCodeAt(1)*11:0), pct<30?'angry':c.isRegular?'love':'happy',36) + '</span>' +
           '<span class="cust-main"><span class="cname">' + c.name + '</span>' +
-          '<span class="cust-sub">' + (c.isRegular?'💛 熟客':c.type&&c.type!=='normal'?E.customerTypeById(c.type).icon+' '+E.customerTypeById(c.type).label:'堂食订单') + '</span></span>' +
+          '<span class="cust-sub">🛵 ' + E.brothById(c.broth).name + '面 · 配菜' + c.toppings.length + '样' + (c.isRegular?' · 💛熟客':c.type&&c.type!=='normal'?' · '+E.customerTypeById(c.type).label:'') + '</span></span>' +
           '<span class="queue-wait"><strong data-wait="'+c.id+'">'+wait+'</strong><small>秒</small></span>' +
           '<span class="bar"><i style="width:' + pct + '%" class="' + (pct < 30 ? 'low' : '') + '"></i></span></button>';
       }).join('');
@@ -3348,7 +3462,7 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
     var staff=['🧑‍🍳','💁','🛎️'].slice(0,1+Math.min(2,Object.keys(S.upgrades).filter(function(k){return ['helper','cashier','waiter','prep','apprentice','manager'].indexOf(k)>=0&&S.upgrades[k]>0}).length));
     var cust=S.customers.slice(0,5).map(function(c){return c.face});
     layer.innerHTML=
-      '<div class="layer-street"><span class="walker w1">🚶</span><span class="walker w2">🐱</span><span class="walker w3">🚲</span></div>'+
+      '<div class="layer-street"><span class="walker w1">🚶</span><span class="walker w2">🐱</span><span class="walker w3">🛵</span></div>'+
       '<div class="layer-actors">'+staff.map(function(f,i){return '<span class="actor staff-actor busy a'+i+'">'+avatarSvg(900+i*53,'happy',44)+'</span>'}).join('')+
       S.customers.slice(0,5).map(function(c,i){return '<span class="actor cust-actor c'+i+'">'+avatarSvg(c.id*37,'normal',40)+'</span>'}).join('')+'</div>'+
       '<div class="layer-weather">'+(S.weatherId==='rain'?'<span class="rain"></span>':S.weatherId==='snow'?'<span class="snow"></span>':S.weatherId==='wind'?'<span class="wind">🍃🍃🍃</span>':'')+'</div>';
@@ -3412,8 +3526,12 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
 
   // 事件委托（避免整页重绘吃点击：只更新动态区，按钮节点不重建）
   document.addEventListener('click', function (ev) {
-    var t = ev.target.closest('[data-sign-action],[data-close-sys],[data-tool],[data-work-tab],[data-story],[data-neighbor],[data-cust],[data-broth],[data-top],[data-up],[data-tab],[data-reply],[data-event-choice],[data-cook],[data-collect],[data-claim],[data-bargain]');
+    var t = ev.target.closest('[data-hud-menu],[data-sign-action],[data-close-sys],[data-tool],[data-work-tab],[data-story],[data-neighbor],[data-cust],[data-broth],[data-top],[data-up],[data-tab],[data-reply],[data-event-choice],[data-cook],[data-collect],[data-claim],[data-bargain]');
     if (!t) return;
+    if (t.hasAttribute('data-hud-menu')) {
+      if(S.phase==='service'||S.phase==='closing')switchWorkTab('sec-sys');
+      else switchWorkTab('sec-mgmt');
+      return; }
     if (t.hasAttribute('data-sign-action')) { var act=t.getAttribute('data-sign-action');
       if(act==='rename'){var nm=window.prompt('给面馆改个名字',S.shopName);if(nm&&nm.trim()){S.shopName=nm.trim().slice(0,8);status('店名改成「'+S.shopName+'」');saveGame(true);render();}}
       else if(act==='neighbors')switchWorkTab('sec-life');
