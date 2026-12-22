@@ -1823,6 +1823,42 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
   .queue-empty{text-shadow:0 1px 0 rgba(255,246,236,.95),0 0 7px rgba(255,246,236,.9)}
 }
 
+/* ===== 左栏队列可见轮：场景490/队列48x5/统计63/票287/工具80 =====
+   stage 定高网格，scene 内部三行（标题/队列弹性/统计63），
+   队列行可收缩到一屏，统计条在场景底部不遮队列。 */
+@media(min-width:761px){
+  body.phase-service .stage,body.phase-closing .stage{
+    display:grid!important;grid-template-rows:minmax(0,1fr) 48px 381px;
+    gap:14px!important;height:100%!important;min-height:0!important;overflow:hidden!important}
+  body.phase-service .scene,body.phase-closing .scene{
+    display:grid!important;grid-template-rows:auto minmax(0,1fr) 63px;
+    min-height:0!important;height:auto!important;padding:14px 17px!important}
+  .scene-head{flex:none;margin:0 0 8px!important}
+  body.phase-service .customers,body.phase-closing .customers{
+    display:flex!important;flex-direction:column;gap:10px;
+    min-height:0!important;overflow:hidden!important;position:relative;z-index:2}
+  .cust.queue-capsule,body.phase-service .cust.queue-capsule,body.phase-closing .cust.queue-capsule{
+    flex:1 1 0!important;min-height:0!important;max-height:48px!important;height:auto!important}
+  .cust.queue-capsule .face svg{width:30px;height:30px;max-height:100%}
+  body.phase-service .service-summary,body.phase-closing .service-summary{
+    position:relative;z-index:2;flex:none!important;margin:10px 0 0!important;
+    height:63px!important;min-height:63px!important}
+  body.phase-service .event-banner,body.phase-closing .event-banner{
+    height:48px!important;min-height:48px!important}
+  body.phase-service .stage-block,body.phase-closing .stage-block{
+    height:381px!important;min-height:381px!important;overflow:hidden!important}
+  body.phase-service .ticket,body.phase-closing .ticket{
+    height:287px!important;min-height:287px!important;padding:16px 20px!important;gap:5px!important}
+  .ticket-dish-name{overflow:visible!important;text-overflow:clip!important;flex:none}
+  .ticket-dish-main{overflow:visible}
+  .topping-capsule{min-height:32px!important;padding:2px 10px!important}
+  .ticket-row{min-height:0}
+  .ticket-patience{flex:none}
+  .ticket [data-bargain]{min-height:32px!important;height:32px;padding:2px 12px!important;font-size:15px!important}
+  body.phase-service .tool-row,body.phase-closing .tool-row{
+    height:80px!important;min-height:80px!important;flex:none!important}
+}
+
 </style>
 </head>
 <body>
