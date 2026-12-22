@@ -79,9 +79,9 @@ body.phase-prep .event-banner,body.phase-prep .stage-block{display:none}
 .sign-actions button{height:52px;border-radius:26px;border:0;padding:0 18px;background:var(--red2);
   color:#fff;font-size:17px;font-weight:900;box-shadow:0 4px 0 var(--red-dark)}
 .sign-mascot{margin-left:auto;font-size:44px;line-height:1}
-body.phase-prep .scene{flex:1 1 175px;min-height:0}
-body.phase-prep .scene-svg{position:absolute;inset:0}
-body.phase-prep .scene-svg svg{width:100%;height:100%;display:block}
+body.phase-prep .scene{flex:0 1 135px;height:135px;min-height:0;background:transparent;border-radius:0;overflow:visible;display:flex;align-items:center;justify-content:center}
+body.phase-prep .scene-svg{position:relative;width:175px;height:135px;flex:0 0 175px}
+body.phase-prep .scene-svg svg{width:175px;height:135px;display:block}
 body.phase-prep .scene-tag,body.phase-prep #sceneActors,body.phase-prep .scene-head,
 body.phase-prep .customers,body.phase-prep .service-summary{display:none}
 .day-card{flex:0 1 245px;min-height:0;background:var(--card);border:2px dashed var(--line);
@@ -98,7 +98,7 @@ body.phase-prep .customers,body.phase-prep .service-summary{display:none}
 .day-grid strong{font-size:19px;color:var(--ink)}
 .day-fixed{margin-top:10px;font-size:17px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .day-fixed small{color:var(--sub);font-size:14px}
-.prep-footer{flex:0 0 auto;display:flex;flex-direction:column;gap:10px}
+.prep-footer{flex:0 0 auto;margin-top:auto;display:flex;flex-direction:column;gap:10px}
 .status-line{height:22px;font-size:16px;color:var(--sub);text-align:center;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prep-open{width:100%;height:77px;border-radius:16px;font-size:24px}
@@ -136,7 +136,7 @@ body.phase-prep #sceneActors{display:none}
   text-shadow:0 2px 6px rgba(64,37,26,.75)}
 .scene-head span{font-size:15px;color:rgba(255,255,255,.92);text-shadow:0 1px 4px rgba(64,37,26,.75)}
 .customers{position:absolute;left:17px;right:17px;top:84px;bottom:75px;z-index:3;
-  display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden}
+  display:flex;flex-direction:column;justify-content:flex-end;gap:10px;overflow:hidden}
 .cust.queue-capsule{position:relative;flex:0 1 48px;min-height:36px;width:fit-content;max-width:100%;
   display:flex;align-items:center;gap:10px;padding:0 16px 6px;border-radius:10px;
   background:rgba(255,253,248,.82);border:2px solid #7FB5AC;text-align:left;overflow:hidden}
@@ -166,7 +166,7 @@ body.phase-prep #sceneActors{display:none}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stage-block{display:grid;grid-template-rows:minmax(0,287fr) minmax(0,80fr);gap:14px;min-height:0}
 .ticket{min-height:0;background:#FFFEFB;border:2px dashed var(--line);border-radius:18px;
-  padding:16px 20px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+  padding:20px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
 .ticket-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .ticket-head span:first-child{font-size:15px;letter-spacing:2px;color:var(--eyebrow);font-weight:700}
 .ticket-wait{font-size:18px;font-weight:900;color:#B45A1B;white-space:nowrap}
@@ -196,8 +196,8 @@ body.phase-prep #sceneActors{display:none}
 .patience-txt{font-size:16px;color:var(--sub);white-space:nowrap}
 .ticket [data-bargain]{min-height:36px;margin-left:8px}
 .tool-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;min-height:0}
-.tool-row button{height:100%;min-height:0;border-radius:14px;padding:8px 2px;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:4px;font-size:24px;line-height:1.1;overflow:hidden}
+.tool-row button{height:100%;min-height:0;border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:6px;font-size:24px;line-height:1.1;overflow:hidden}
 .tool-row button span{font-size:16px;font-weight:900;white-space:nowrap}
 .tool-row button[data-tool="end"]{color:var(--red-dark)}
 
@@ -213,10 +213,14 @@ body.phase-service .work-nav,body.phase-closing .work-nav{display:none}
   min-width:0;min-height:0}
 body.phase-prep .panel{flex:1 1 auto;overflow-y:auto}
 body.phase-service .panel,body.phase-closing .panel{display:none;height:100%;overflow:hidden}
-body.phase-service #sec-cook,body.phase-closing #sec-cook{display:flex;flex-direction:column;grid-column:2}
+body.phase-service #sec-cook,body.phase-closing #sec-cook{display:grid;grid-template-rows:auto 175px 475px 77px;gap:16px;align-content:space-between;grid-column:2}
+body.phase-service #sec-cook .sec-title,body.phase-closing #sec-cook .sec-title{grid-row:1;font-size:28px;margin-bottom:0}
+body.phase-service #pots,body.phase-closing #pots{grid-row:2}
+body.phase-service .bowl,body.phase-closing .bowl{grid-row:3}
+body.phase-service .serve-row,body.phase-closing .serve-row{grid-row:4}
 body.phase-service #sec-pantry,body.phase-closing #sec-pantry{display:flex;flex-direction:column;grid-column:3}
 /* 页签切换会给非当前面板加 hidden，营业三栏 02/01/03 必须同时渲染，压过 [hidden] */
-body.phase-service #sec-cook[hidden],body.phase-closing #sec-cook[hidden],
+body.phase-service #sec-cook[hidden],body.phase-closing #sec-cook[hidden]{display:grid!important}
 body.phase-service #sec-pantry[hidden],body.phase-closing #sec-pantry[hidden]{display:flex!important}
 body.sys-open #sec-sys[hidden]{display:block!important}
 body.sys-open #sec-sys{display:block;position:fixed;inset:108px 28px 25px auto;width:min(680px,calc(100vw - 56px));
@@ -234,7 +238,7 @@ h4{font-size:18px;margin:14px 0 8px}
 .sys-close{flex:0 0 auto}
 
 /* 中栏 577：碗台面 + 单锅 + 出餐行 */
-.bowl{flex:1 1 auto;min-height:0;border-radius:18px;overflow:hidden;
+.bowl{flex:1 1 auto;min-height:0;height:475px;border-radius:18px;overflow:hidden;
   background:linear-gradient(180deg,#FFF3DC 0 62%,#C98D54 62% 100%);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px}
 .bowl-visual{display:flex;justify-content:center}
@@ -246,29 +250,29 @@ h4{font-size:18px;margin:14px 0 8px}
 .bowl-empty{text-align:center;color:var(--sub)}
 .bowl-empty-icon{font-size:64px}
 .bowl-empty p{font-size:20px;font-weight:700;color:var(--ink)}
-#pots{flex:0 0 auto;margin-top:14px}
-.pot-box{border:2px solid var(--line);border-radius:18px;padding:16px;background:#FFF9EF;cursor:pointer}
+#pots{flex:0 0 175px;height:175px;margin-top:0}
+.pot-box{height:100%;border:2px solid var(--line);border-radius:18px;padding:14px 16px;background:#FFF9EF;cursor:pointer;display:flex;flex-direction:column}
 .pot-head{display:flex;align-items:center;gap:10px}
-.pot{font-size:40px;line-height:1}
+.pot{font-size:32px;line-height:1}
 .pot-name{font-size:22px;font-weight:900}
 .pot-hint{flex:1 1 auto;min-width:0;color:var(--sub);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cookbar{position:relative;height:22px;border-radius:11px;background:#EEE3D3;margin:12px 0 8px;overflow:hidden}
+.cookbar{position:relative;height:18px;border-radius:9px;background:#EEE3D3;margin:8px 0 6px;overflow:hidden}
 .cookbar .zone{position:absolute;top:0;bottom:0;background:rgba(53,181,88,.45)}
 .cookbar .over-zone{position:absolute;top:0;bottom:0;background:rgba(240,68,56,.35)}
 .cookbar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);border-radius:11px}
-.cooktxt{font-size:16px;min-height:24px}
-.pot-btns{display:flex;gap:10px;margin-top:10px}
-.pot-btns button{flex:1 1 0;min-height:54px;font-size:18px;font-weight:900;border-radius:14px}
+.cooktxt{font-size:16px;min-height:20px}
+.pot-btns{display:flex;gap:10px;margin-top:8px}
+.pot-btns button{flex:1 1 0;min-height:44px;height:44px;font-size:18px;font-weight:900;border-radius:14px}
 .collect-btn.in-zone{background:var(--green);border-color:var(--green);color:#fff}
-.serve-row{flex:0 0 auto;display:flex;align-items:center;gap:10px;margin-top:14px}
-.serve-row button{min-height:60px;border-radius:14px;font-size:17px;font-weight:700}
+.serve-row{flex:0 0 77px;height:77px;display:flex;align-items:stretch;gap:10px;margin-top:0}
+.serve-row button{min-height:77px;height:77px;border-radius:14px;font-size:17px;font-weight:700}
 #discard{flex:0 1 auto;padding:8px 10px}
 #chili{flex:0 1 auto;padding:8px 10px}
 #chili.need{border:3px solid var(--chili);background:#FFF3DC}
 #chili.spice-done{border-color:var(--green);background:#E4F2D2}
 #chili.spice-over{border-color:var(--chili);background:#FFE9E4}
 .chili-hint{flex:1 1 64px;min-width:0;overflow-wrap:anywhere;font-size:14px;color:var(--sub);line-height:1.3}
-#serve{flex:1 1 190px;min-width:0;max-width:232px;height:64px;padding:0 10px;font-size:19px;line-height:1.2;white-space:normal;border-radius:16px;
+#serve{flex:1 1 190px;min-width:0;max-width:232px;height:77px;padding:0 10px;font-size:19px;line-height:1.2;white-space:normal;border-radius:16px;
   background:var(--green);border:0;color:#fff;font-weight:900;box-shadow:0 4px 0 #247A3B}
 #serve:disabled{background:#BFE6C9;box-shadow:none;color:#4A6B52;opacity:1}
 #serve.need{outline:3px solid var(--gold);outline-offset:2px}
@@ -278,11 +282,12 @@ h4{font-size:18px;margin:14px 0 8px}
 body.phase-prep .pantry-main{display:none}
 .pantry-group{display:flex;flex-direction:column;min-height:0}
 .pantry-group-top{flex:1 1 auto}
-.bowl-broth-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+body.phase-service #sec-pantry,body.phase-closing #sec-pantry{padding:24px 14px}
+.bowl-broth-grid{display:grid;grid-template-columns:repeat(5,minmax(0,122px));grid-template-rows:118px;gap:10px}
 #broths{display:contents}
-#pantry{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
-  grid-auto-rows:1fr;gap:8px}
-.pantry-card{position:relative;min-width:0;min-height:0;padding:8px 4px;border-radius:14px;
+#pantry{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,122px));
+  grid-auto-rows:118px;gap:10px;overflow-y:auto;align-content:start}
+.pantry-card{position:relative;width:122px;max-width:100%;height:118px;min-width:0;min-height:0;padding:8px 4px;border-radius:14px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   text-align:center;overflow:hidden}
 .pantry-card .item-icon{font-size:24px;line-height:1.15}
@@ -417,6 +422,7 @@ body.color-deuteranopia .pantry-card.need,body.color-protanopia .pantry-card.nee
   body.phase-service .work,body.phase-closing .work{display:flex;flex-direction:column;gap:16px}
   body.phase-service .work-nav,body.phase-closing .work-nav{display:flex}
   body.phase-service .panel,body.phase-closing .panel{height:auto}
+  body.phase-service #sec-cook,body.phase-closing #sec-cook{grid-template-rows:auto 175px minmax(320px,475px) 77px}
   body.phase-service #sec-cook,body.phase-closing #sec-cook,
   body.phase-service #sec-pantry,body.phase-closing #sec-pantry{min-height:560px}
   .scene{min-height:420px}
@@ -425,7 +431,7 @@ body.color-deuteranopia .pantry-card.need,body.color-protanopia .pantry-card.nee
 @media(max-height:760px) and (min-width:1101px){
   .sign-card{flex-basis:210px;padding:22px 30px}
   .sign-name{font-size:36px}
-  body.phase-prep .scene{flex-basis:120px}
+  body.phase-prep .scene{flex-basis:120px;height:120px}
   .day-card{flex-basis:205px;padding:16px 28px}
   .prep-open{height:60px}
 }
