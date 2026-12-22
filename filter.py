@@ -174,12 +174,13 @@ def ensure_mihomo():
     return cand
 
 
-def start_mihomo(binary, nodes, workdir):
+def _test_config(nodes):
     proxies = [{k: v for k, v in p.items() if not k.startswith("_")}
                for p in nodes]
     # Optional front egress proxy (some sandboxes have no direct outbound).
     # Credentials come only from the environment, never from the repo.
     # GitHub Actions runners have direct internet and don't set this.
+    offset = 0
     egress = os.environ.get("EGRESS_PROXY")
     if egress:
         u = urllib.parse.urlparse(egress)
@@ -192,6 +193,7 @@ def start_mihomo(binary, nodes, workdir):
         for p in proxies:
             p["dialer-proxy"] = "__egress__"
         proxies = [front] + proxies
+        offset = 1
     cfg = {
         "mixed-port": MIXED_PORT, "allow-lan": False, "mode": "rule",
         "log-level": "warning", "ipv6": False,
@@ -204,19 +206,50 @@ def start_mihomo(binary, nodes, workdir):
                           "proxies": [p["name"] for p in proxies]}],
         "rules": ["MATCH,ALL"],
     }
+    return cfg, offset
+
+
+def start_mihomo(binary, nodes, workdir):
+    """Validate the test config with mihomo itself before starting it.
+
+    One malformed node from a free source (e.g. vmess cipher "tls") makes
+    mihomo refuse the whole config, which used to kill the entire run.
+    Drop each node mihomo rejects and re-validate, so a few bad nodes
+    can never take down the screening. `nodes` is filtered in place.
+    """
     cfg_path = Path(workdir) / "test.yaml"
-    cfg_path.write_text(yaml.safe_dump(cfg, allow_unicode=True,
-                                       sort_keys=False))
-    proc = subprocess.Popen([binary, "-d", workdir, "-f", str(cfg_path)],
-                            stdout=subprocess.DEVNULL,
-                            stderr=subprocess.DEVNULL)
+    for _ in range(200):
+        cfg, offset = _test_config(nodes)
+        cfg_path.write_text(yaml.safe_dump(cfg, allow_unicode=True,
+                                           sort_keys=False))
+        check = subprocess.run(
+            [binary, "-d", workdir, "-f", str(cfg_path), "-t"],
+            capture_output=True, text=True, timeout=60)
+        if check.returncode == 0:
+            break
+        m = re.search(r"proxy (\d+):", check.stdout + check.stderr)
+        idx = int(m.group(1)) - offset if m else -1
+        if not 0 <= idx < len(nodes):
+            tail = (check.stdout + check.stderr).strip()[-2000:]
+            raise RuntimeError(f"mihomo rejected test config:\n{tail}")
+        bad = nodes.pop(idx)
+        print(f"[validate] dropping invalid node from {bad['_source']}: "
+              f"{bad['name']} ({bad['type']})")
+    else:
+        raise RuntimeError("too many invalid nodes; giving up")
+    log_path = Path(workdir) / "mihomo.log"
+    with open(log_path, "wb") as log:
+        proc = subprocess.Popen([binary, "-d", workdir, "-f", str(cfg_path)],
+                                stdout=log, stderr=log)
     for _ in range(60):
         try:
             urllib.request.urlopen(CTRL + "/version", timeout=2).read()
             return proc
         except Exception:
             if proc.poll() is not None:
-                raise RuntimeError("mihomo exited during startup")
+                tail = log_path.read_text(errors="ignore")[-2000:]
+                raise RuntimeError(
+                    f"mihomo exited during startup:\n{tail}")
             time.sleep(0.5)
     raise RuntimeError("mihomo controller did not come up")
 
