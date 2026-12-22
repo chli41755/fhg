@@ -41,7 +41,7 @@ input,select{font:inherit;color:inherit}
 .hud-spacer{flex:1 1 auto}
 .hud-menu,.hud-set{width:64px;height:64px;flex:0 0 64px;border-radius:16px;border:0;
   background:rgba(255,255,255,.12);color:#FFF3D6;font-size:26px;padding:0}
-.brand{font-size:24px;font-weight:900;white-space:nowrap}
+.brand{font-size:24px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hud-day{font-size:18px;white-space:nowrap}
 .hud-clock{height:48px;display:flex;align-items:center;padding:0 16px;border-radius:14px;
   background:rgba(0,0,0,.28);color:var(--gold);font-size:22px;font-weight:900;white-space:nowrap}
@@ -61,7 +61,7 @@ body.phase-service .layout.shell,body.phase-closing .layout.shell{
 /* ===== 备餐左栏 ===== */
 body.phase-prep .stage{display:flex;flex-direction:column;gap:14px;overflow:hidden}
 body.phase-prep .event-banner,body.phase-prep .stage-block{display:none}
-.sign-card{flex:0 0 260px;height:260px;border-radius:20px;padding:30px;color:#FFF8E8;
+.sign-card{flex:0 1 260px;min-height:0;border-radius:20px;padding:30px;color:#FFF8E8;
   background:repeating-linear-gradient(90deg,var(--red) 0 54px,#C22F24 54px 108px);
   display:flex;flex-direction:column;overflow:hidden}
 .sign-eyebrow{font-size:16px;letter-spacing:3px;color:#FFF3D6}
@@ -79,33 +79,33 @@ body.phase-prep .event-banner,body.phase-prep .stage-block{display:none}
 .sign-actions button{height:52px;border-radius:26px;border:0;padding:0 18px;background:var(--red2);
   color:#fff;font-size:17px;font-weight:900;box-shadow:0 4px 0 var(--red-dark)}
 .sign-mascot{margin-left:auto;font-size:44px;line-height:1}
-body.phase-prep .scene{flex:0 0 175px;height:175px;display:flex;align-items:center;justify-content:center}
-body.phase-prep .scene-svg{width:175px;height:135px;flex:0 0 auto}
+body.phase-prep .scene{flex:1 1 175px;min-height:0}
+body.phase-prep .scene-svg{position:absolute;inset:0}
 body.phase-prep .scene-svg svg{width:100%;height:100%;display:block}
 body.phase-prep .scene-tag,body.phase-prep #sceneActors,body.phase-prep .scene-head,
 body.phase-prep .customers,body.phase-prep .service-summary{display:none}
-.day-card{flex:0 0 245px;height:245px;background:var(--card);border:2px dashed var(--line);
-  border-radius:20px;padding:28px;overflow:hidden}
+.day-card{flex:0 1 245px;min-height:0;background:var(--card);border:2px dashed var(--line);
+  border-radius:20px;padding:20px 28px;overflow:hidden}
 .day-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 .day-big{font-size:36px;font-weight:900}
 .day-head strong{font-size:15px;letter-spacing:3px;color:var(--sub)}
-.day-weather-card{margin-top:18px;background:#FFF6DA;border:1px solid #F2D492;border-radius:16px;
-  padding:14px 20px;display:flex;flex-direction:column}
+.day-weather-card{margin-top:12px;background:#FFF6DA;border:1px solid #F2D492;border-radius:16px;
+  padding:10px 16px;display:flex;flex-direction:column}
 .day-weather-card span{font-size:20px;font-weight:900}
 .day-weather-card small{font-size:17px;color:var(--sub)}
-.day-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.day-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
 .day-grid span{display:flex;flex-direction:column;font-size:14px;color:var(--sub)}
 .day-grid strong{font-size:19px;color:var(--ink)}
-.day-fixed{margin-top:14px;font-size:17px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.day-fixed{margin-top:10px;font-size:17px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .day-fixed small{color:var(--sub);font-size:14px}
-.prep-footer{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.prep-footer{flex:0 0 auto;display:flex;flex-direction:column;gap:10px}
 .status-line{height:22px;font-size:16px;color:var(--sub);text-align:center;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prep-open{width:100%;height:77px;border-radius:16px;font-size:24px}
 
 /* ===== 营业左栏 522：场景490 / 事件48 / 票287+工具80 ===== */
 body.phase-service .stage,body.phase-closing .stage{
-  display:grid;grid-template-rows:minmax(0,490fr) 48px 381px;gap:14px;overflow:hidden}
+  display:grid;grid-template-rows:minmax(0,490fr) 48px minmax(0,381fr);gap:14px;overflow:hidden}
 body.phase-service .sign-card,body.phase-closing .sign-card,
 body.phase-service .sign-actions,body.phase-closing .sign-actions,
 body.phase-service .day-card,body.phase-closing .day-card,
@@ -116,7 +116,7 @@ body.phase-service .scene-svg,body.phase-closing .scene-svg{position:absolute;in
 .scene.dusk .scene-svg{filter:sepia(.35) brightness(.92)}
 .scene.night .scene-svg{filter:brightness(.72) saturate(.85)}
 .scene-tag{display:none}
-#sceneActors{position:absolute;left:0;right:0;bottom:63px;height:120px;pointer-events:none}
+#sceneActors{position:absolute;left:0;right:0;bottom:63px;height:90px;pointer-events:none}
 body.phase-prep #sceneActors{display:none}
 .layer-street{position:absolute;left:0;right:0;bottom:6px;height:34px}
 .walker{position:absolute;bottom:0;font-size:26px;animation:walk 14s linear infinite}
@@ -131,15 +131,15 @@ body.phase-prep #sceneActors{display:none}
   background-image:repeating-linear-gradient(105deg,transparent 0 26px,rgba(90,140,200,.55) 26px 28px)}
 .snow{background-image:radial-gradient(circle,#fff 2px,transparent 3px);background-size:46px 46px}
 .wind{position:absolute;top:18px;right:16px;font-size:20px}
-.scene-head{position:absolute;top:20px;left:0;right:0;text-align:center;z-index:3;pointer-events:none}
+.scene-head{position:absolute;top:14px;left:0;right:0;text-align:center;z-index:3;pointer-events:none}
 .scene-head strong{display:block;font-size:28px;font-weight:900;color:#fff;
   text-shadow:0 2px 6px rgba(64,37,26,.75)}
 .scene-head span{font-size:15px;color:rgba(255,255,255,.92);text-shadow:0 1px 4px rgba(64,37,26,.75)}
-.customers{position:absolute;left:17px;right:17px;bottom:75px;z-index:3;
-  display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
-.cust.queue-capsule{position:relative;flex:0 0 48px;height:48px;width:fit-content;max-width:100%;
+.customers{position:absolute;left:17px;right:17px;top:84px;bottom:75px;z-index:3;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden}
+.cust.queue-capsule{position:relative;flex:0 1 48px;min-height:36px;width:fit-content;max-width:100%;
   display:flex;align-items:center;gap:10px;padding:0 16px 6px;border-radius:10px;
-  background:rgba(255,253,248,.88);border:2px solid #7FB5AC;text-align:left;overflow:hidden}
+  background:rgba(255,253,248,.82);border:2px solid #7FB5AC;text-align:left;overflow:hidden}
 .cust.queue-capsule.sel{background:rgba(255,237,203,.94);border-color:#E89B3C}
 .cust.queue-capsule.urgent .cname{color:var(--red)}
 .cust .face{display:inline-flex;flex:0 0 auto}
@@ -164,9 +164,9 @@ body.phase-prep #sceneActors{display:none}
 .event-banner{height:48px;background:var(--card);border:1px solid #F0DFCE;border-radius:12px;
   padding:0 16px;display:flex;align-items:center;font-size:16px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stage-block{display:grid;grid-template-rows:287px 80px;gap:14px;min-height:0}
-.ticket{height:287px;background:#FFFEFB;border:2px dashed var(--line);border-radius:18px;
-  padding:20px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.stage-block{display:grid;grid-template-rows:minmax(0,287fr) minmax(0,80fr);gap:14px;min-height:0}
+.ticket{min-height:0;background:#FFFEFB;border:2px dashed var(--line);border-radius:18px;
+  padding:16px 20px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
 .ticket-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .ticket-head span:first-child{font-size:15px;letter-spacing:2px;color:var(--eyebrow);font-weight:700}
 .ticket-wait{font-size:18px;font-weight:900;color:#B45A1B;white-space:nowrap}
@@ -174,18 +174,18 @@ body.phase-prep #sceneActors{display:none}
 .ticket-dish-icon{width:70px;height:45px;border-radius:8px;background:#FFF3DC;
   display:flex;align-items:center;justify-content:center;font-size:30px}
 .ticket-dish-main{display:flex;flex-direction:column;min-width:0}
-.ticket-dish-name{font-size:28px;font-weight:900;line-height:1.15;white-space:nowrap}
+.ticket-dish-name{font-size:28px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ticket-price{font-size:17px;color:var(--sub)}
-.spice-stamp{width:80px;height:92px;border:2px dashed #E8A37C;border-radius:12px;background:#FFF7EA;
+.spice-stamp{width:80px;height:min(92px,20dvh);min-height:72px;border:2px dashed #E8A37C;border-radius:12px;background:#FFF7EA;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 2px}
 .spice-stamp small{font-size:13px;letter-spacing:2px;color:#B45A1B;white-space:nowrap}
 .spice-stamp strong{font-size:38px;line-height:1;color:#D63A2A}
-.spice-stamp .ticket-spice-num{font-size:12px;letter-spacing:0;white-space:nowrap}
+.spice-stamp .ticket-spice-num{font-size:11px;letter-spacing:0;white-space:nowrap}
 .spice-stamp.done{border-color:var(--green2);background:#EFF7E4}
-.ticket-row{display:flex;align-items:center;gap:10px;font-size:16px;min-height:0}
+.ticket-row{display:flex;align-items:center;gap:10px;font-size:16px;min-height:0;min-width:0}
 .ticket-label{flex:0 0 2.2em;font-weight:700;color:var(--sub);white-space:nowrap}
 .topping-capsules{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
-.topping-capsule{height:38px;display:inline-flex;align-items:center;padding:0 12px;border-radius:19px;
+.topping-capsule{height:34px;display:inline-flex;align-items:center;padding:0 12px;border-radius:19px;
   background:#FDF0E2;font-size:16px;white-space:nowrap}
 .topping-capsule.done{background:#E4F2D2}
 .topping-capsule.missing{opacity:.75}
@@ -195,8 +195,8 @@ body.phase-prep #sceneActors{display:none}
 .patience-bar i.low{background:var(--chili)}
 .patience-txt{font-size:16px;color:var(--sub);white-space:nowrap}
 .ticket [data-bargain]{min-height:36px;margin-left:8px}
-.tool-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;height:80px}
-.tool-row button{height:80px;border-radius:14px;padding:8px 2px;display:flex;flex-direction:column;
+.tool-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;min-height:0}
+.tool-row button{height:100%;min-height:0;border-radius:14px;padding:8px 2px;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:4px;font-size:24px;line-height:1.1;overflow:hidden}
 .tool-row button span{font-size:16px;font-weight:900;white-space:nowrap}
 .tool-row button[data-tool="end"]{color:var(--red-dark)}
@@ -215,12 +215,16 @@ body.phase-prep .panel{flex:1 1 auto;overflow-y:auto}
 body.phase-service .panel,body.phase-closing .panel{display:none;height:100%;overflow:hidden}
 body.phase-service #sec-cook,body.phase-closing #sec-cook{display:flex;flex-direction:column;grid-column:2}
 body.phase-service #sec-pantry,body.phase-closing #sec-pantry{display:flex;flex-direction:column;grid-column:3}
+/* 页签切换会给非当前面板加 hidden，营业三栏 02/01/03 必须同时渲染，压过 [hidden] */
+body.phase-service #sec-cook[hidden],body.phase-closing #sec-cook[hidden],
+body.phase-service #sec-pantry[hidden],body.phase-closing #sec-pantry[hidden]{display:flex!important}
+body.sys-open #sec-sys[hidden]{display:block!important}
 body.sys-open #sec-sys{display:block;position:fixed;inset:108px 28px 25px auto;width:min(680px,calc(100vw - 56px));
   height:auto;z-index:45;overflow-y:auto;box-shadow:0 18px 50px rgba(64,37,26,.35)}
 .sec-title{display:flex;align-items:center;justify-content:space-between;gap:14px;
   font-size:24px;font-weight:900;margin-bottom:14px}
 .sec-title>span{display:flex;align-items:center;gap:10px;white-space:nowrap}
-.sec-title small{font-size:14px;font-weight:400;color:var(--sub);text-align:right;
+.sec-title small{min-width:0;font-size:14px;font-weight:400;color:var(--sub);text-align:right;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .step-badge{font-style:normal;background:var(--red);color:#fff;border-radius:10px;
   padding:2px 10px;font-size:18px}
@@ -235,7 +239,7 @@ h4{font-size:18px;margin:14px 0 8px}
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px}
 .bowl-visual{display:flex;justify-content:center}
 .bowl-svg{display:block;max-width:100%;height:auto}
-.bowl-info{font-size:18px;font-weight:700;text-align:center}
+.bowl-info{font-size:18px;font-weight:700;text-align:center;overflow-wrap:anywhere;max-width:100%}
 .bowl-checklist{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .bowl-checklist span{background:rgba(255,253,248,.9);border-radius:999px;padding:4px 12px;font-size:15px}
 .bowl-checklist .done{background:#E4F2D2}
@@ -247,7 +251,7 @@ h4{font-size:18px;margin:14px 0 8px}
 .pot-head{display:flex;align-items:center;gap:10px}
 .pot{font-size:40px;line-height:1}
 .pot-name{font-size:22px;font-weight:900}
-.pot-hint{color:var(--sub);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pot-hint{flex:1 1 auto;min-width:0;color:var(--sub);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cookbar{position:relative;height:22px;border-radius:11px;background:#EEE3D3;margin:12px 0 8px;overflow:hidden}
 .cookbar .zone{position:absolute;top:0;bottom:0;background:rgba(53,181,88,.45)}
 .cookbar .over-zone{position:absolute;top:0;bottom:0;background:rgba(240,68,56,.35)}
@@ -258,19 +262,19 @@ h4{font-size:18px;margin:14px 0 8px}
 .collect-btn.in-zone{background:var(--green);border-color:var(--green);color:#fff}
 .serve-row{flex:0 0 auto;display:flex;align-items:center;gap:10px;margin-top:14px}
 .serve-row button{min-height:60px;border-radius:14px;font-size:17px;font-weight:700}
-#discard{flex:0 0 auto}
-#chili{flex:0 0 auto}
+#discard{flex:0 1 auto;padding:8px 10px}
+#chili{flex:0 1 auto;padding:8px 10px}
 #chili.need{border:3px solid var(--chili);background:#FFF3DC}
 #chili.spice-done{border-color:var(--green);background:#E4F2D2}
 #chili.spice-over{border-color:var(--chili);background:#FFE9E4}
-.chili-hint{flex:1 1 auto;min-width:0;font-size:14px;color:var(--sub);line-height:1.3}
-#serve{flex:0 0 auto;min-width:196px;height:64px;font-size:20px;border-radius:16px;
+.chili-hint{flex:1 1 64px;min-width:0;overflow-wrap:anywhere;font-size:14px;color:var(--sub);line-height:1.3}
+#serve{flex:1 1 190px;min-width:0;max-width:232px;height:64px;padding:0 10px;font-size:19px;line-height:1.2;white-space:normal;border-radius:16px;
   background:var(--green);border:0;color:#fff;font-weight:900;box-shadow:0 4px 0 #247A3B}
 #serve:disabled{background:#BFE6C9;box-shadow:none;color:#4A6B52;opacity:1}
 #serve.need{outline:3px solid var(--gold);outline-offset:2px}
 
 /* 右栏 679：01碗与汤底 + 03配菜，卡片不裁 */
-.pantry-main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:16px}
+.pantry-main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px}
 body.phase-prep .pantry-main{display:none}
 .pantry-group{display:flex;flex-direction:column;min-height:0}
 .pantry-group-top{flex:1 1 auto}
@@ -281,7 +285,7 @@ body.phase-prep .pantry-main{display:none}
 .pantry-card{position:relative;min-width:0;min-height:0;padding:8px 4px;border-radius:14px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   text-align:center;overflow:hidden}
-.pantry-card .item-icon{font-size:28px;line-height:1.15}
+.pantry-card .item-icon{font-size:24px;line-height:1.15}
 .pantry-card .broth-dot{width:44px;height:44px;border-radius:50%;display:flex;
   align-items:center;justify-content:center;font-size:24px}
 .pantry-card .item-name{font-size:16px;font-weight:700;line-height:1.25;white-space:nowrap;
@@ -308,10 +312,10 @@ body.phase-prep #sec-pantry{display:flex;flex-direction:column;overflow:hidden}
   grid-auto-rows:1fr;gap:8px 14px}
 .restock-row{display:flex;align-items:center;gap:8px;border-bottom:1px dashed #E6CF9F;
   padding:4px 2px;font-size:15px;white-space:nowrap;overflow:hidden}
-.restock-row input{margin-left:auto;width:72px;height:38px;border:1px solid var(--line);
+.restock-row input{margin-left:auto;width:72px;height:32px;border:1px solid var(--line);
   border-radius:10px;padding:0 8px;text-align:center;flex:0 0 auto}
 .restock-row.locked{color:var(--sub)}
-#buyRestock{width:100%;height:60px;border-radius:16px;font-size:20px;margin-top:14px}
+#buyRestock{width:100%;height:54px;border-radius:16px;font-size:20px;margin-top:14px}
 
 /* ===== 其他面板（备餐页签内滚动，不影响主屏） ===== */
 .tabs{display:flex;gap:8px;margin-bottom:14px}
@@ -419,10 +423,10 @@ body.color-deuteranopia .pantry-card.need,body.color-protanopia .pantry-card.nee
   .hud-clock{display:none}
 }
 @media(max-height:760px) and (min-width:1101px){
-  .sign-card{flex-basis:210px;height:210px;padding:22px 30px}
+  .sign-card{flex-basis:210px;padding:22px 30px}
   .sign-name{font-size:36px}
-  body.phase-prep .scene{flex-basis:120px;height:120px}
-  .day-card{flex-basis:205px;height:205px;padding:20px 28px}
+  body.phase-prep .scene{flex-basis:120px}
+  .day-card{flex-basis:205px;padding:16px 28px}
   .prep-open{height:60px}
 }
 
