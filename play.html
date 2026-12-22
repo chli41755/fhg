@@ -1407,6 +1407,146 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
 .toast.show{transform:translateY(0)!important}
 .float-txt{max-width:min(420px,calc(100vw - 48px));white-space:normal}
 
+/* ===== 左栏模仿轮：备餐/营业照参考结构比例（原创实现，只改左栏） ===== */
+@media(min-width:761px){
+  .layout.shell{grid-template-columns:minmax(0,39fr) minmax(0,61fr)!important}
+  body.phase-service .layout.shell,body.phase-closing .layout.shell{
+    grid-template-columns:minmax(0,27fr) minmax(0,32fr) minmax(0,41fr)!important}
+  .stage{display:flex;flex-direction:column;gap:10px;min-height:0;height:100%;padding:2px}
+  /* 备餐左栏可滚动，底部大按钮吸底 */
+  body.phase-prep .stage{overflow-y:auto;overflow-x:hidden}
+  body.phase-service .stage,body.phase-closing .stage{overflow:hidden}
+  /* 备餐：店招卡约30% 红白竖纹+扇形花边 */
+  body.phase-prep .sign-card{flex:0 0 30%;min-height:250px;display:flex;flex-direction:column;
+    justify-content:center;gap:7px;padding:22px 26px 30px;border-radius:24px;
+    background:repeating-linear-gradient(90deg,#F04438 0 46px,#E83A2E 46px 92px)}
+  body.phase-prep .sign-card::after{height:22px;
+    background:radial-gradient(circle at 18px -6px,transparent 17px,#FFF7EC 18px);
+    background-size:36px 22px;background-repeat:repeat-x}
+  .sign-eyebrow{font-size:13px;letter-spacing:3px;color:#FFE9C9;font-weight:800}
+  body.phase-prep .sign-name{font-size:40px;line-height:1.15;font-weight:900;color:#fff}
+  .sign-meta{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:800;color:#FFF3DC}
+  .sign-lv{background:#FFF3DC;color:#C92A24;border-radius:999px;padding:2px 14px;font-size:16px}
+  .sign-chapter{font-size:14px;color:#FFE9C9;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.phase-prep .xp-bar{height:10px;border-radius:999px;background:rgba(74,18,32,.45);overflow:hidden}
+  body.phase-prep .xp-bar i{display:block;height:100%;background:#FFB020;border-radius:999px}
+  .sign-xp{font-size:15px;font-weight:800;color:#fff}
+  /* 红胶囊排50px+吉祥物 */
+  .sign-actions{display:flex;gap:8px;align-items:center;flex:0 0 50px}
+  .sign-actions button{flex:1 1 0;min-width:0;height:50px;border-radius:999px;border:0;cursor:pointer;
+    background:#F04438;color:#fff;font-size:16px;font-weight:900;box-shadow:0 4px 0 #C92A24;white-space:nowrap}
+  .sign-actions button:active{transform:translateY(3px);box-shadow:0 1px 0 #C92A24}
+  .sign-mascot{flex:0 0 auto;font-size:40px;line-height:1}
+  body.phase-service .sign-card,body.phase-closing .sign-card,
+  body.phase-service .sign-actions,body.phase-closing .sign-actions,
+  body.phase-service .day-card,body.phase-closing .day-card,
+  body.phase-service .prep-footer,body.phase-closing .prep-footer{display:none!important}
+  /* 备餐插画呼吸区160px无边框居中 */
+  body.phase-prep .scene{flex:0 0 160px;height:160px!important;border-radius:0;box-shadow:none;background:transparent}
+  body.phase-prep .scene-svg,body.phase-prep .scene-svg svg{height:100%;width:100%}
+  body.phase-prep .scene-head,body.phase-prep .customers,body.phase-prep .service-summary,
+  body.phase-prep .event-banner,body.phase-prep .stage-block{display:none!important}
+  /* 状态卡约29% 奶油白虚线边 */
+  body.phase-prep .day-card{flex:0 0 29%;min-height:230px;display:flex;flex-direction:column;gap:10px;
+    background:#FFFDF8;border:2px dashed #E0B98A;border-radius:24px;padding:18px 22px}
+  .day-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .day-big{font-size:36px;font-weight:900;color:#4A2C2A;line-height:1.1}
+  .day-head strong{font-size:16px;color:#C92A24}
+  .day-weather-card{background:#FFF3CF;border-radius:16px;padding:12px 16px;display:flex;
+    align-items:center;gap:12px;font-size:17px;font-weight:900;color:#4A2C2A}
+  .day-weather-card small{font-size:14px;font-weight:700;color:#8A6D63}
+  body.phase-prep .day-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:15px}
+  .day-fixed{margin-top:auto;font-size:16px;font-weight:800;color:#4A2C2A;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .day-fixed strong{color:#C92A24;font-size:20px}
+  .day-fixed small{color:#8A6D63;font-weight:700}
+  .coach{flex:0 0 auto;font-size:14px}
+  /* 吸底：灰提示+整宽大按钮80px */
+  .prep-footer{position:sticky;bottom:0;z-index:6;flex:0 0 auto;background:#FFF7EC;
+    padding:8px 0 2px;margin-top:auto}
+  .prep-footer .status-line{min-height:20px;margin:0 0 6px;text-align:center;
+    font-size:13px;color:#8A6D63;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prep-open{width:100%;height:80px;min-height:80px;border-radius:18px;border:0;cursor:pointer;
+    background:linear-gradient(180deg,#F65A4C,#E83A2E);color:#fff;font-size:24px;font-weight:900;
+    box-shadow:0 6px 0 #C92A24}
+  .prep-open:active{transform:translateY(4px);box-shadow:0 2px 0 #C92A24}
+  /* 营业：场景卡37% 插画背景+标题+队列+统计带 */
+  body.phase-service .scene,body.phase-closing .scene{flex:37 1 0;min-height:0;height:auto!important;
+    display:flex;flex-direction:column;border-radius:20px;overflow:hidden;position:relative;padding:12px}
+  body.phase-service .scene-svg,body.phase-closing .scene-svg{position:absolute;inset:0;opacity:.55}
+  body.phase-service .scene-svg svg,body.phase-closing .scene-svg svg{width:100%;height:100%}
+  body.phase-service #sceneActors,body.phase-closing #sceneActors{display:none}
+  .scene-head{position:relative;z-index:2;display:flex;flex-direction:column;gap:1px;margin-bottom:8px}
+  .scene-head strong{font-size:26px;line-height:1.15;color:#fff;font-weight:900;text-shadow:0 2px 6px rgba(74,18,32,.55)}
+  .scene-head span{font-size:13px;color:#FFF3DC;font-weight:800;text-shadow:0 1px 4px rgba(74,18,32,.6)}
+  body.phase-service .scene-tag,body.phase-closing .scene-tag{z-index:3;font-size:12px}
+  body.phase-service .customers,body.phase-closing .customers{position:relative;z-index:2;
+    display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:0;overflow:hidden}
+  .cust.queue-capsule{flex:0 0 54px;height:54px;padding:5px 14px 9px;border-radius:16px;
+    background:rgba(255,253,248,.96);border:2px solid transparent;box-shadow:0 3px 0 rgba(74,44,42,.18)}
+  .cust.queue-capsule.sel{background:#FFFDF8;border-color:#F04438;outline:none;box-shadow:0 3px 0 #E8B27A}
+  .cust.queue-capsule .face svg{width:36px;height:36px}
+  .cust-main{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+  .cust.queue-capsule .cname{font-size:17px;font-weight:900}
+  .cust-sub{font-size:13px;color:#8A6D63;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cust.queue-capsule .queue-wait{margin-left:auto;text-align:right;line-height:1.1}
+  .cust.queue-capsule .queue-wait strong{font-size:18px;color:#C92A24}
+  .cust.queue-capsule .queue-wait small{font-size:12px;color:#8A6D63;font-weight:800;margin-left:2px}
+  /* 卡底统计带55px三等分 */
+  body.phase-service .service-summary,body.phase-closing .service-summary{position:relative;z-index:2;
+    display:grid;grid-template-columns:1fr 1fr 1fr;flex:0 0 55px;height:55px;margin-top:8px;
+    background:rgba(74,44,42,.92);border-radius:16px;padding:5px 8px}
+  .service-summary span{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;color:#FFF3DC}
+  .service-summary strong{font-size:22px;color:#FFB020}
+  .service-summary small{font-size:12px;font-weight:800}
+  /* 事件横幅45px浅粉一行 */
+  .event-banner{display:none}
+  body.phase-service .event-banner,body.phase-closing .event-banner{display:flex;align-items:center;
+    flex:0 0 45px;height:45px;background:#FFE9E4;border:1.5px solid #F5C6BC;border-radius:14px;
+    padding:0 14px;font-size:15px;font-weight:800;color:#8E2F1C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.phase-service .coach,body.phase-closing .coach{flex:0 0 auto;padding:6px 12px}
+  /* 订单票33% */
+  body.phase-service .stage-block,body.phase-closing .stage-block{flex:33 1 0;min-height:0;
+    display:flex;flex-direction:column;gap:10px;padding:0;background:transparent;border:0;box-shadow:none;overflow:visible}
+  body.phase-service .ticket,body.phase-closing .ticket{flex:1 1 auto;min-height:0;overflow:hidden;
+    background:#FFFDF8;border:2px dashed #E0B98A;border-radius:20px;padding:14px 16px;
+    display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.45}
+  .ticket-head{display:flex;justify-content:space-between;font-size:13px;color:#8A6D63;font-weight:900}
+  .ticket-head .ticket-wait{font-size:15px;color:#4A2C2A}
+  .ticket-dish{display:flex;align-items:center;gap:12px}
+  .ticket-dish-icon{flex:0 0 72px;width:72px;height:72px;display:flex;align-items:center;justify-content:center;
+    font-size:52px;background:#FFF3DC;border-radius:18px}
+  .ticket-dish-main{display:flex;flex-direction:column;min-width:0}
+  .ticket-dish-name{font-size:22px;font-weight:900;white-space:nowrap}
+  .ticket-price{font-size:18px;font-weight:900;color:#C92A24}
+  .spice-stamp{margin-left:auto;flex:0 0 84px;width:84px;height:84px;border:2.5px dashed #F04438;
+    border-radius:14px;background:#FFF6F2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    transform:none;line-height:1.1}
+  .spice-stamp small{font-size:12px;font-weight:900;color:#C92A24}
+  .spice-stamp strong{font-size:40px;line-height:1;color:#C92A24}
+  .spice-stamp.done{border-color:#35B558;background:#EAF7EE}
+  .spice-stamp.done strong,.spice-stamp.done small{color:#237A3C}
+  .topping-capsule{min-height:36px;padding:5px 12px;font-size:14px}
+  .ticket-patience{margin-top:auto}
+  .patience-bar{height:10px}
+  /* 底部5大按钮等宽高大，结束今天红字 */
+  body.phase-service .tool-row,body.phase-closing .tool-row{flex:0 0 clamp(96px,12dvh,132px);
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0;padding:0;background:transparent;position:static}
+  .tool-row button{height:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:6px;font-size:28px;line-height:1.15;border-radius:18px;background:#FFFDF8;
+    border:1.5px solid #EAD9C2;box-shadow:0 4px 0 #EAD9C2;color:#4A2C2A;cursor:pointer;padding:6px 2px}
+  .tool-row button span{font-size:14px;font-weight:900;white-space:normal;text-align:center}
+  .tool-row button[data-tool="end"]{color:#C92A24}
+}
+@media(max-width:760px){
+  .sign-actions{display:flex;gap:6px}.sign-actions button{flex:1;min-height:44px;border-radius:999px;
+    background:#F04438;color:#fff;font-weight:900;border:0}
+  .sign-mascot{font-size:32px}
+  .prep-footer{position:sticky;bottom:0;background:#FFF7EC;padding:8px 0}
+  .prep-open{width:100%;height:64px;font-size:20px;font-weight:900;border-radius:16px}
+  body.phase-prep .stage-block,body.phase-prep .event-banner{display:none}
+  .scene-head strong{font-size:20px}
+}
+
 </style>
 </head>
 <body>
@@ -1415,6 +1555,13 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
   <!-- 左栏：固定舞台（店招等级卡 + 场景 + 当日状态 + 主行动） -->
   <aside class="stage" aria-label="店铺舞台">
     <div class="sign-card" id="signCard"></div>
+    <div class="sign-actions" aria-label="店铺快捷入口">
+      <button type="button" data-sign-action="rename">✏️ 改名</button>
+      <button type="button" data-sign-action="neighbors">🏘️ 邻居</button>
+      <button type="button" data-sign-action="achievements">🏆 成就</button>
+      <button type="button" data-sign-action="help">📖 手册</button>
+      <span class="sign-mascot" aria-hidden="true">🍜</span>
+    </div>
     <div class="scene" id="scene"><div class="scene-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-label="小巷面馆场景（原创插画）">
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9bd"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient>
@@ -1473,19 +1620,16 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
 <rect x="0" y="208" width="640" height="52" fill="#d9b98a"/>
 <g stroke="#c9a86a" stroke-width="2"><line x1="0" y1="224" x2="640" y2="224"/><line x1="80" y1="208" x2="60" y2="260"/><line x1="220" y1="208" x2="210" y2="260"/><line x1="380" y1="208" x2="390" y2="260"/><line x1="520" y1="208" x2="545" y2="260"/></g>
 <g fill="#b5651d" opacity=".5"><ellipse cx="150" cy="240" rx="26" ry="4"/><ellipse cx="470" cy="244" rx="30" ry="4"/></g>
-</svg></div><div class="scene-tag" id="sceneTag">☀️ 白天</div><div id="sceneActors"></div></div>
+</svg></div><div class="scene-tag" id="sceneTag">☀️ 白天</div><div id="sceneActors"></div>
+      <div class="scene-head"><strong>店铺营业中</strong><span id="sceneSub">顾客排队点单，先做红框订单</span></div>
+      <div class="customers" id="customers"></div>
+      <div class="service-summary" id="serviceSummary"></div>
+    </div>
+    <div class="event-banner" id="eventBanner" role="status"></div>
     
     <div id="coach" class="coach"></div>
     <div class="day-card" id="dayStatus"></div>
-    <div class="stage-actions">
-      <button class="primary cta" id="start">开门营业</button>
-      <button class="ghost" id="closeDay">提前打烊结算</button>
-    </div>
-    <p id="status" class="status-line" role="status"></p>
     <section class="stage-block">
-      <h3 class="sec-title"><span>顾客与订单</span></h3>
-      <div class="customers" id="customers"></div>
-      <div class="service-summary" id="serviceSummary"></div>
       <div class="ticket" id="ticket"></div>
       <div class="tool-row" id="toolRow" aria-label="营业工具">
         <button type="button" data-tool="emergency">🚨<span>紧急进货</span></button>
@@ -1495,6 +1639,10 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
         <button type="button" data-tool="end">🌙<span>结束当天</span></button>
       </div>
     </section>
+    <div class="prep-footer">
+      <p id="status" class="status-line" role="status"></p>
+      <button class="primary cta prep-open" id="start">进货并开门 · ¥0 →</button>
+    </div>
   </aside>
 
   <!-- 右栏：独立滚动操作区（实体页签 + 分组列表） -->
@@ -1559,7 +1707,7 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
       <h3 class="sec-title"><span>💾 存档与声音</span><button type="button" class="sys-close" data-close-sys title="关闭设置">✕ 关闭</button></h3>
       <p class="btn-row"><button id="saveBtn">手动存档</button><button id="exportBtn">导出存档</button>
       <label class="import-label">导入存档<input type="file" id="importFile" accept=".json,application/json" hidden></label>
-      <button id="newGameBtn" class="ghost">新开局</button></p>
+      <button id="newGameBtn" class="ghost">新开局</button><button id="closeDay" class="ghost">提前打烊结算</button></p>
       <p class="btn-row"><button id="sfxBtn">音效：开</button><button id="musicBtn">音乐：关</button><button id="replayCoach">重看新手引导</button></p>
       <p class="dim">每15秒自动存档到浏览器，关掉页面下次打开自动读取。</p>
       <h3 class="sec-title"><span>⚙️ 设置</span></h3><div id="settingsPanel"></div>
@@ -2000,7 +2148,7 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
   function clearPot(pots,idx){var pot=pots[idx];if(pot){pot.cooking=false;pot.cookPct=0;pot.cooked=false}}
   // 存档：只保存可序列化状态，校验版本与关键字段
   var SAVE_VERSION=7;
-  var SAVE_FIELDS=['day','money','rep','batches','upgrades','debt','reviews','nextReviewId','regularVisits','xp','goals','settings','totalServed','collection','deliveryStats','tutorialDone','neighborState','checkin','achievements','stats','leaderboard','storyClaimed','weatherId','noodleStockFixDone'];
+  var SAVE_FIELDS=['day','money','rep','batches','upgrades','debt','reviews','nextReviewId','regularVisits','xp','goals','settings','totalServed','collection','deliveryStats','tutorialDone','neighborState','checkin','achievements','stats','leaderboard','storyClaimed','weatherId','noodleStockFixDone','shopName'];
   function serializeSave(state){
     var out={version:SAVE_VERSION,savedAt:Date.now()};
     SAVE_FIELDS.forEach(function(k){out[k]=state[k]===undefined?null:JSON.parse(JSON.stringify(state[k]))});
@@ -2387,12 +2535,25 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
     paused:false, eventTimer:35, usedEvents:[], reviews:[], nextReviewId:1, regularVisits:{}, tipsToday:0,
     xp:0, level:1, totalServed:0, goals:[], pots:E.makePots(1), bowlCookPct:null,
     settings:{sfx:true,music:false,difficulty:'normal',motion:true,color:'normal'}, collection:{}, deliveryStats:{runs:0,bestHits:null},
-    tutorialDone:[], neighborState:{}, checkin:{streak:0,lastDay:0,total:0}, achievements:{}, stats:{perfectBowls:0}, leaderboard:[], storyClaimed:{}, weatherId:'sunny', perfectToday:0, noodleStockFixDone:true
+    tutorialDone:[], neighborState:{}, checkin:{streak:0,lastDay:0,total:0}, achievements:{}, stats:{perfectBowls:0}, leaderboard:[], storyClaimed:{}, weatherId:'sunny', perfectToday:0, noodleStockFixDone:true, shopName:'小巷面馆'
   };
   S.goals=E.makeGoals(S.day,S.level);
   E.ensureStartingStock(S.batches,S.level);
   function fx(){return E.effectsFor(S.upgrades)}
   function cnt(id){return E.stockCount(S.batches,id)}
+  function restockPlan(){var plan={},total=0;document.querySelectorAll('[data-restock]').forEach(function(inp){
+    var q=Math.max(0,Math.min(99,Number(inp.value)||0)),rid=inp.getAttribute('data-restock');
+    if(q&&(rid==='noodle'||E.isToppingUnlocked(rid,S.level))){plan[rid]=q;total+=q;}});
+    return {plan:plan,total:total,cost:E.restockCost(plan,fx().restockMul)};}
+  function updateOpenButton(){var st=$('start');if(!st)return;
+    st.textContent=S.phase==='closing'?'收尾中…':S.running?'营业中…':'进货并开门 · ¥'+restockPlan().cost+' →';
+    st.disabled=S.running;}
+  function buyRestockPlan(rp){if(!rp.total)return {ok:true,cost:0};
+    if(S.money<rp.cost)return {ok:false,cost:rp.cost};
+    S.money-=rp.cost;S.spentToday+=rp.cost;
+    Object.keys(rp.plan).forEach(function(id){E.addStock(S.batches,id,rp.plan[id],S.day,fx().shelfBonus);});
+    document.querySelectorAll('[data-restock]').forEach(function(inp){inp.value=0;});
+    return {ok:true,cost:rp.cost};}
   function status(m){var e=$('status'); if(e)e.textContent=m; toast(m)}
   // ===== 第4轮：WebAudio 合成音效/音乐（原创，无外部音频文件）=====
   var AC=null,musicTimer=null,noteIdx=0;
@@ -2429,7 +2590,7 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
     S.collection=st.collection||{};S.deliveryStats=st.deliveryStats||{runs:0,bestHits:null};
     S.tutorialDone=st.tutorialDone||[];S.neighborState=st.neighborState||{};
     S.checkin=st.checkin||{streak:0,lastDay:0,total:0};S.achievements=st.achievements||{};
-    S.stats=st.stats||{perfectBowls:0};S.leaderboard=st.leaderboard||[];S.storyClaimed=st.storyClaimed||{};S.weatherId=st.weatherId||'sunny';
+    S.shopName=st.shopName||'小巷面馆';S.stats=st.stats||{perfectBowls:0};S.leaderboard=st.leaderboard||[];S.storyClaimed=st.storyClaimed||{};S.weatherId=st.weatherId||'sunny';
     // 一次性修复旧存档：此前开局库存未补到（面条可能为0），无论第几天/卖过多少都补齐到12份，只补这一次。
     S.noodleStockFixDone=!!st.noodleStockFixDone;
     if(!S.noodleStockFixDone){E.ensureStartingStock(S.batches,S.level,S.day);S.noodleStockFixDone=true;}
@@ -2537,13 +2698,13 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
     // 设置按钮会在手指下被换掉，点击被吃掉（用户反馈点了没反应）。
     var hudEl=$('hud'), clockTxt=(S.phase==='service' ? '⏱️ 营业中 ' + fmtTime(S.timeLeft) : S.phase==='closing' ? '⏱️ 收尾 ' + fmtTime(S.closingLeft) + ' · 还剩 ' + S.customers.length + ' 单' : '备餐中');
     if(hudEl.querySelector('.hud-set')){
-      hudEl.querySelector('.hud-day').textContent='第 ' + S.day + ' 天';
+      hudEl.querySelector('.brand').textContent='🌶️ '+S.shopName;hudEl.querySelector('.hud-day').textContent='第 ' + S.day + ' 天';
       var clk=hudEl.querySelector('.hud-clock'); clk.textContent=clockTxt; clk.classList.toggle('urgent',S.phase==='closing');
       hudEl.querySelector('.hud-rep').textContent='⭐ ' + (S.rep / 20).toFixed(1);
       hudEl.querySelector('.hud-money').textContent='🪙 ¥' + S.money;
     } else {
       hudEl.innerHTML =
-      '<div class="hud-left"><span class="brand">🌶️ 小巷面馆</span>' +
+      '<div class="hud-left"><span class="brand">🌶️ '+S.shopName+'</span>' +
       '<span class="hud-day">第 ' + S.day + ' 天</span>' +
       '<span class="hud-clock' + (S.phase==='closing'?' urgent':'') + '">' + clockTxt + '</span></div>' +
       '<div class="hud-right">' +
@@ -2557,20 +2718,25 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
     var sign=$('signCard');
     if(sign)sign.innerHTML =
       '<div class="sign-eyebrow">巷口小店 · 热乎一碗</div>' +
-      '<div class="sign-name">小巷面馆</div>' +
+      '<div class="sign-name">'+S.shopName+'</div>' +
       '<div class="sign-meta"><span class="sign-lv">Lv' + S.level + '</span>' +
-      '<span>' + (toNext===null?'已满级':'经验 ' + S.xp + ' · 还差 ' + toNext + ' 升级') + '</span></div>' +
+      '<span>第' + Math.min(6,S.level) + '章 · 巷口经营</span></div>' +
+      '<div class="sign-chapter">章节进度 ' + xpPct + '% · 已解锁：' + E.unlocksForLevel(S.level).join('、') + '</div>' +
       '<div class="xp-bar"><i style="width:' + xpPct + '%"></i></div>' +
-      '<div class="sign-unlock">已解锁：' + E.unlocksForLevel(S.level).join('、') + '</div>';
+      '<div class="sign-xp">' + (toNext===null?'经验 '+S.xp+' · 已满级':'经验 ' + S.xp + ' · 还差 ' + toNext + ' 升级') + '</div>';
     var dc=$('dayStatus');
-    if(dc){var w=E.weatherById(S.weatherId);
-      dc.innerHTML = '<div class="day-head"><span>今日状态</span><strong>' + w.icon + ' ' + w.label + '</strong></div>' +
-      '<p class="day-weather">' + w.desc + '</p>' +
+    if(dc){var w=E.weatherById(S.weatherId),fixed=60+(40+fx().wageExtra)+15;
+      dc.innerHTML = '<div class="day-head"><span class="day-big">第 ' + S.day + ' 天</span><strong>准备迎客</strong></div>' +
+      '<div class="day-weather-card"><span>' + w.icon + ' ' + w.label + '</span><small>' + w.desc + '</small></div>' +
       '<div class="day-grid">' +
       '<span>今日收入<strong>¥' + S.earned + '</strong></span>' +
       '<span>已服务<strong>' + S.served + ' 位</strong></span>' +
       '<span>流失<strong>' + S.lost + ' 位</strong></span>' +
-      '<span>欠款<strong>¥' + S.debt + '</strong></span></div>';}
+      '<span>欠款<strong>¥' + S.debt + '</strong></span></div>' +
+      '<div class="day-fixed">每日固定成本 <strong>¥' + fixed + '</strong><small>房租¥60 · 工资¥' + (40+fx().wageExtra) + ' · 水电¥15</small></div>';}
+    var eb=$('eventBanner');
+    if(eb){var special=S.customers.filter(function(c){return c.isRegular||c.type!=='normal'})[0];
+      eb.textContent=special?('✨ '+special.name+(special.isRegular?' 是熟客，服务好有小费':' '+(E.customerTypeById(special.type).icon+' '+E.customerTypeById(special.type).label))):(E.weatherById(S.weatherId).icon+' '+E.weatherById(S.weatherId).label+'：'+E.weatherById(S.weatherId).desc);}
     var sc=$('scene'),tag=$('sceneTag');
     if(sc&&tag){var ss=E.sceneState(S.running,S.timeLeft,S.weatherId);
       sc.className='scene weather-'+ss.weather+(ss.phase==='day'?'':' '+ss.phase);
@@ -2580,7 +2746,7 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
 
   function renderCustomers() {
     var ss=$('serviceSummary');
-    if(ss)ss.innerHTML='<span>🍜 已售 <strong>'+S.served+'</strong> 碗</span><span>🔥 连击 <strong>'+S.combo+'</strong></span><span>💰 收入 <strong>¥'+S.earned+'</strong></span>';
+    if(ss)ss.innerHTML='<span><strong>'+S.served+'</strong><small>🍜 已卖碗数</small></span><span><strong>'+S.combo+'</strong><small>🔥 Combo</small></span><span><strong>¥'+S.earned+'</strong><small>💰 今日收入</small></span>';
     var box = $('customers');
     if (!S.customers.length) {
       box.innerHTML = '<p class="dim queue-empty">' + (S.running ? '等客人进门…' : '先补货备餐，再点「开门营业」。') + '</p>';
@@ -2590,11 +2756,10 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
         var isNew=!seenCust[c.id]; seenCust[c.id]=1;
         var wait=Math.max(0,Math.ceil(c.patienceLeft));
         return '<button class="cust queue-capsule' + (c.id === S.selId ? ' sel' : '') + (pct<30?' urgent':'') + (isNew?' enter':'') + '" data-cust="' + c.id + '">' +
-          '<span class="face">' + avatarSvg(c.id*37+(c.regularId?c.regularId.charCodeAt(1)*11:0), pct<30?'angry':c.isRegular?'love':'happy',58) + '</span>' +
-          '<span class="cname">' + c.name + '</span>' +
-          (c.isRegular?'<span class="reg">💛熟客</span>':'') +
-          (c.type&&c.type!=='normal'?'<span class="ctype">'+E.customerTypeById(c.type).icon+' '+E.customerTypeById(c.type).label+'</span>':'') +
-          '<span class="queue-wait">⏳ 等待 <strong data-wait="'+c.id+'">'+wait+'</strong> 秒</span>' +
+          '<span class="face">' + avatarSvg(c.id*37+(c.regularId?c.regularId.charCodeAt(1)*11:0), pct<30?'angry':c.isRegular?'love':'happy',36) + '</span>' +
+          '<span class="cust-main"><span class="cname">' + c.name + '</span>' +
+          '<span class="cust-sub">' + (c.isRegular?'💛 熟客':c.type&&c.type!=='normal'?E.customerTypeById(c.type).icon+' '+E.customerTypeById(c.type).label:'堂食订单') + '</span></span>' +
+          '<span class="queue-wait"><strong data-wait="'+c.id+'">'+wait+'</strong><small>秒</small></span>' +
           '<span class="bar"><i style="width:' + pct + '%" class="' + (pct < 30 ? 'low' : '') + '"></i></span></button>';
       }).join('');
     }
@@ -2605,11 +2770,11 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
     var broth=E.brothById(c.broth);
     var pct=Math.max(0,c.patienceLeft/c.patience*100);
     var wait=Math.max(0,Math.ceil(c.patienceLeft));
-    var lines = ['<div class="ticket-head"><span>🧾 '+c.name+(c.isRegular?' 💛熟客·来过'+(S.regularVisits[c.regularId]||0)+'次':'')+' 的订单</span><span class="ticket-wait">⏳ <strong data-ticket-wait>'+wait+'</strong> 秒</span></div>'];
-    lines.push('<div class="ticket-row ticket-dish">'+mark(b&&b.broth===c.broth)+
-      '<span class="ticket-dish-name">'+broth.name+'面</span>'+
-      '<span class="ticket-price">¥'+E.orderPrice(c)+'</span>'+
-      '<span class="spice-stamp'+(b&&b.spice===c.spice?' done':'')+'">'+('🌶️'.repeat(c.spice)||'不辣')+
+    var lines = ['<div class="ticket-head"><span>🧾 订单票</span><span class="ticket-wait">'+c.name+(c.isRegular?' 💛熟客':'')+'</span></div>'];
+    lines.push('<div class="ticket-row ticket-dish"><span class="ticket-dish-icon">'+'🍜'+'</span>'+
+      '<span class="ticket-dish-main"><span class="ticket-dish-name">'+mark(b&&b.broth===c.broth)+' '+broth.name+'面</span>'+
+      '<span class="ticket-price">¥'+E.orderPrice(c)+'</span></span>'+
+      '<span class="spice-stamp'+(b&&b.spice===c.spice?' done':'')+'"><small>辣度</small><strong>'+c.spice+'</strong>'+
       '<small class="ticket-spice-num">已加 '+(b?b.spice:0)+' / 目标 '+c.spice+'</small></span></div>');
     lines.push('<div class="ticket-row ticket-toppings"><span class="ticket-label">配菜</span><span class="topping-capsules">'+
       (c.toppings.length?c.toppings.map(function(id){
@@ -2822,7 +2987,7 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
         :'<p class="dim">还没有记录，打烊结算后自动上榜（本地前10）。</p>');}
   }
   function render() { renderHud(); renderReviews(); renderCustomers(); renderBowl(); renderPantry(); renderMgmt(); renderGoals(); renderCollection(); renderRound6(); renderRound7(); applySettings();
-   var st=$('start'); st.textContent=S.phase==='closing'?'收尾中…':S.running?'营业中…':'开门营业'; st.disabled=S.running; }
+   updateOpenButton(); }
 
   // 营业工具行（左栏底部，照参考结构：紧急进货/目标/说明/外卖/结束当天）
   function serviceTool(tool){
@@ -2865,8 +3030,14 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
 
   // 事件委托（避免整页重绘吃点击：只更新动态区，按钮节点不重建）
   document.addEventListener('click', function (ev) {
-    var t = ev.target.closest('[data-close-sys],[data-tool],[data-work-tab],[data-story],[data-neighbor],[data-cust],[data-broth],[data-top],[data-up],[data-tab],[data-reply],[data-event-choice],[data-cook],[data-collect],[data-claim],[data-bargain]');
+    var t = ev.target.closest('[data-sign-action],[data-close-sys],[data-tool],[data-work-tab],[data-story],[data-neighbor],[data-cust],[data-broth],[data-top],[data-up],[data-tab],[data-reply],[data-event-choice],[data-cook],[data-collect],[data-claim],[data-bargain]');
     if (!t) return;
+    if (t.hasAttribute('data-sign-action')) { var act=t.getAttribute('data-sign-action');
+      if(act==='rename'){var nm=window.prompt('给面馆改个名字',S.shopName);if(nm&&nm.trim()){S.shopName=nm.trim().slice(0,8);status('店名改成「'+S.shopName+'」');saveGame(true);render();}}
+      else if(act==='neighbors')switchWorkTab('sec-life');
+      else if(act==='achievements')switchWorkTab('sec-grow');
+      else if(act==='help')serviceTool('help');
+      return; }
     if (t.hasAttribute('data-close-sys')) { document.body.classList.remove('sys-open'); status('⚙️ 设置已关闭'); return; }
     if (t.hasAttribute('data-tool')) { serviceTool(t.getAttribute('data-tool')); return; }
     if (t.hasAttribute('data-work-tab')) { switchWorkTab(t.getAttribute('data-work-tab')); return; }
@@ -2931,6 +3102,8 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
   }
   $('start').onclick = function () {
     if (S.running) return status('已经在营业中');
+    var rp=restockPlan(),bought=buyRestockPlan(rp);
+    if(!bought.ok)return toast('钱不够进货，需要 ¥'+bought.cost);
     S.weatherId=E.pickWeather(S.rand).id; S.running = true; S.phase='service'; S.timeLeft = E.SERVICE_SECONDS; S.closingLeft=0; S.scoreSum=0; S.spawnTimer = 0; S.eventTimer=35; S.usedEvents=[]; S.paused=false;
     spawn(); spawn(); spawn();
     tutorial('open'); sfx('click'); switchWorkTab('sec-cook'); status('开门营业！今日天气'+E.weatherById(S.weatherId).icon+E.weatherById(S.weatherId).label+'（'+E.weatherById(S.weatherId).desc+'），3位顾客进店。'); saveGame(true); render();
@@ -3001,18 +3174,13 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
     render();
   };
   $('buyRestock').onclick = function () {
-    var plan = {}, total = 0;
-    document.querySelectorAll('[data-restock]').forEach(function (inp) {
-      var q = Math.max(0, Math.min(99, Number(inp.value) || 0));
-      var rid=inp.getAttribute('data-restock'); if (q && (rid==='noodle'||E.isToppingUnlocked(rid,S.level))) { plan[rid] = q; total += q; }
-    });
-    if (!total) return toast('先填补货数量');
-    var cost = E.restockCost(plan, fx().restockMul);
-    if (S.money < cost) return toast('钱不够，需要 ¥' + cost);
-    S.money -= cost; S.spentToday += cost;
-    Object.keys(plan).forEach(function (id) { E.addStock(S.batches,id,plan[id],S.day,fx().shelfBonus); });
-    toast('补货完成，花费 ¥' + cost); render();
+    var rp=restockPlan(); if (!rp.total) return toast('先填补货数量');
+    var bought=buyRestockPlan(rp);
+    if (!bought.ok) return toast('钱不够，需要 ¥' + bought.cost);
+    toast('补货完成，花费 ¥' + bought.cost); render();
   };
+  document.addEventListener('input',function(ev){
+    if(ev.target&&ev.target.hasAttribute&&ev.target.hasAttribute('data-restock'))updateOpenButton();});
   $('closeDay').onclick = endDay;
   $('nextDay').onclick = function () {
     $('modal').classList.remove('show');
