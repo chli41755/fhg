@@ -1547,6 +1547,71 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
   .scene-head strong{font-size:20px}
 }
 
+/* ===== 左栏比例修正轮：硬网格一屏零滚动 ===== */
+@media(min-width:761px){
+  .stage{gap:7px!important;height:100%;min-height:0;overflow:hidden!important}
+  /* 备餐：店招30 胶囊6 插画17 状态24 引导5 吸底11 */
+  body.phase-prep .stage{display:grid!important;overflow:hidden!important;
+    grid-template-rows:30fr 6fr 17fr 24fr 5fr 11fr}
+  body.phase-prep .sign-card{flex:none!important;min-height:0;height:100%;justify-content:space-between;
+    gap:3px;padding:16px 24px 24px;overflow:hidden}
+  body.phase-prep .sign-name{font-size:38px}
+  body.phase-prep .sign-actions{flex:none!important;height:100%;min-height:0}
+  body.phase-prep .sign-actions button{height:100%;min-height:0}
+  body.phase-prep .scene{flex:none!important;height:100%!important;width:100%;overflow:hidden;
+    border-radius:16px;position:relative}
+  body.phase-prep .scene-svg{position:absolute;inset:0}
+  body.phase-prep .scene-svg svg{width:100%;height:100%;display:block}
+  body.phase-prep .scene-tag{right:8px;top:auto;bottom:8px;font-size:12px;padding:2px 10px;z-index:3}
+  body.phase-prep .day-card{flex:none!important;min-height:0;height:100%;gap:6px;padding:12px 18px;overflow:hidden}
+  .day-big{font-size:28px}.day-weather-card{padding:7px 12px;font-size:15px}
+  body.phase-prep .day-grid{font-size:14px;gap:3px 16px}.day-fixed{font-size:14px}.day-fixed strong{font-size:17px}
+  body.phase-prep .coach{min-height:0;height:100%;overflow:hidden;display:flex;align-items:center;
+    padding:4px 12px;font-size:13px;line-height:1.3}
+  body.phase-prep .prep-footer{position:static!important;height:100%;min-height:0;margin:0;padding:0;
+    display:flex;flex-direction:column;justify-content:flex-end}
+  .prep-footer .status-line{min-height:17px;margin:0 0 4px}
+  .prep-open{height:58px;min-height:58px;font-size:22px}
+  /* 营业：场景37 事件4 引导3 票据+工具56 */
+  body.phase-service .stage,body.phase-closing .stage{display:grid!important;overflow:hidden!important;
+    grid-template-rows:37fr 4fr 3fr 56fr}
+  body.phase-service .scene,body.phase-closing .scene{flex:none!important;height:100%!important;min-height:0;padding:8px 10px}
+  body.phase-service .scene-svg,body.phase-closing .scene-svg{opacity:.85}
+  .scene-head{flex-direction:row;align-items:baseline;gap:10px;margin-bottom:5px;min-height:0}
+  .scene-head strong{font-size:21px;white-space:nowrap}
+  .scene-head span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.phase-service .scene-tag,body.phase-closing .scene-tag{top:8px;right:8px;font-size:11px;padding:2px 8px;max-width:46%;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.phase-service .customers,body.phase-closing .customers{gap:4px;flex:1 1 auto;min-height:0}
+  .cust.queue-capsule{flex:1 1 0!important;height:auto!important;min-height:0;max-height:46px;padding:3px 12px 7px;border-radius:13px}
+  .cust.queue-capsule .face svg{width:27px;height:27px}
+  .cust-main{flex-direction:row;align-items:baseline;gap:7px}
+  .cust.queue-capsule .cname{font-size:15.5px}.cust-sub{font-size:11.5px}
+  .cust.queue-capsule .queue-wait strong{font-size:16px}
+  body.phase-service .service-summary,body.phase-closing .service-summary{flex:0 0 38px!important;height:38px!important;
+    margin-top:5px;padding:3px 8px;border-radius:12px}
+  .service-summary strong{font-size:16px!important;display:inline}.service-summary small{font-size:11px;display:inline;margin-left:4px}
+  .service-summary span{flex-direction:row!important}
+  body.phase-service .event-banner,body.phase-closing .event-banner{flex:none!important;height:100%;min-height:0;
+    font-size:13.5px;padding:0 12px}
+  body.phase-service .coach,body.phase-closing .coach{min-height:0;height:100%;overflow:hidden;
+    display:flex;align-items:center;padding:2px 12px;font-size:12.5px;line-height:1.25}
+  body.phase-service .stage-block,body.phase-closing .stage-block{flex:none!important;height:100%;min-height:0;gap:7px}
+  body.phase-service .ticket,body.phase-closing .ticket{flex:1 1 auto;min-height:0;overflow:hidden;
+    padding:10px 14px;gap:5px;font-size:14px;line-height:1.4}
+  .ticket-dish{gap:9px}.ticket-dish-icon{flex-basis:52px;width:52px;height:52px;font-size:38px;border-radius:14px}
+  .ticket-dish-name{font-size:20px}.ticket-price{font-size:16px}
+  .spice-stamp{flex:0 0 76px;width:76px;height:62px;overflow:hidden;padding:2px}
+  .spice-stamp strong{font-size:30px}.spice-stamp small{font-size:10.5px;white-space:nowrap}
+  .topping-capsule{min-height:30px;padding:3px 10px;font-size:13px}
+  .ticket .dim{font-size:12.5px;line-height:1.35}
+  body.phase-service .tool-row,body.phase-closing .tool-row{flex:0 0 62px!important;height:62px;gap:6px}
+  .tool-row button{font-size:20px;gap:2px;border-radius:14px;padding:3px 1px}
+  .tool-row button span{font-size:12px;white-space:nowrap}
+  /* toast 右下避开左栏与底部按钮行上方 */
+  .toast{left:auto!important;right:16px!important;bottom:86px!important;max-width:min(360px,34vw)}
+}
+
 </style>
 </head>
 <body>
@@ -1562,7 +1627,7 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
       <button type="button" data-sign-action="help">📖 手册</button>
       <span class="sign-mascot" aria-hidden="true">🍜</span>
     </div>
-    <div class="scene" id="scene"><div class="scene-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-label="小巷面馆场景（原创插画）">
+    <div class="scene" id="scene"><div class="scene-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="小巷面馆场景（原创插画）">
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9bd"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient>
 <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e3"/><stop offset="1" stop-color="#f7e3c2"/></linearGradient>
