@@ -1793,6 +1793,36 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
     grid-template-columns:522px minmax(0,32fr) minmax(0,40fr)!important}
 }
 
+/* ===== 左栏队列去框轮：订单队列像滚动列表，文字直接叠场景动画 =====
+   去掉胶囊白底/边框/阴影/圆角框，头像姓名秒数叠在店铺动画上；
+   选中靠红字+▶小标记+下划线，耐心细条保留。其他实测参数不变。 */
+@media(min-width:761px){
+  body.phase-service .scene-svg,body.phase-closing .scene-svg{opacity:1}
+  body.phase-service #sceneActors,body.phase-closing #sceneActors{display:block}
+  body.phase-service .customers,body.phase-closing .customers{gap:6px}
+  .cust.queue-capsule,body.phase-service .cust.queue-capsule,body.phase-closing .cust.queue-capsule{
+    background:transparent!important;border:0!important;border-radius:0!important;
+    box-shadow:none!important;outline:none!important;padding:2px 4px 7px 20px!important;
+    overflow:visible;color:#40251A}
+  .cust.queue-capsule::before{content:'';position:absolute;left:2px;top:50%;
+    transform:translateY(-70%);font-size:13px;font-weight:900;color:#D93A2B}
+  .cust.queue-capsule.sel,body.phase-service .cust.queue-capsule.sel,body.phase-closing .cust.queue-capsule.sel{
+    background:transparent!important;border:0!important;outline:none!important;box-shadow:none!important}
+  .cust.queue-capsule.sel::before{content:'▶'}
+  .cust.queue-capsule.sel .cname{color:#D93A2B!important;text-decoration:underline;
+    text-decoration-thickness:2.5px;text-underline-offset:3px}
+  .cust.queue-capsule:hover .cname{text-decoration:underline;text-underline-offset:3px}
+  .cust.queue-capsule:focus-visible{outline:2px dashed #D93A2B!important;outline-offset:-2px}
+  .cust.queue-capsule .cname,.cust.queue-capsule .cust-sub,
+  .cust.queue-capsule .queue-wait,.cust.queue-capsule .queue-wait small{
+    text-shadow:0 1px 0 rgba(255,246,236,.95),0 0 7px rgba(255,246,236,.9),0 0 2px rgba(255,246,236,.9)}
+  .cust.queue-capsule .reg,.cust.queue-capsule .ctype{background:transparent!important;padding:0}
+  .cust.queue-capsule .bar{left:20px;right:4px;bottom:2px;height:3px;
+    background:rgba(64,37,26,.28)}
+  .cust.queue-capsule.urgent .cname{color:#D93A2B!important}
+  .queue-empty{text-shadow:0 1px 0 rgba(255,246,236,.95),0 0 7px rgba(255,246,236,.9)}
+}
+
 </style>
 </head>
 <body>
