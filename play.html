@@ -1314,6 +1314,70 @@ body.phase-prep #buyRestock{width:100%;height:48px;min-height:48px}
   body.phase-prep #restockList{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+/* ===== 第17轮：完全模仿参考UI布局结构（原创实现）+实测bug修复 ===== */
+/* 1 toast 底部居中，不压标题/页签/操作行 */
+.toast{top:auto!important;bottom:14px!important;left:50%;z-index:80;pointer-events:none;
+  transform:translateX(-50%) translateY(12px);max-width:min(620px,calc(100vw - 32px));text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* 8 宽度吃满、描边不裁 */
+@media(min-width:761px){
+  .layout.shell,body.phase-service .layout.shell,body.phase-closing .layout.shell{max-width:none!important;width:100%}
+  .stage{padding:2px}
+  .stage-actions .cta{outline-offset:-3px}
+}
+/* 3 订单票标签横排、票头不折 */
+.ticket-label{flex:0 0 calc(2em + 16px)!important;white-space:nowrap;box-sizing:border-box}
+.ticket-head{flex-wrap:nowrap}.ticket-head>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticket-row{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+/* 5 配菜卡文字防翻转 */
+#sec-pantry .pantry-card,#sec-pantry .pantry-card *,#pantry .item-noodle,#pantry .item-noodle *{transform:none!important}
+#sec-pantry .pantry-card:hover,#sec-pantry .pantry-card:active{transform:none!important}
+/* 8 订单需要标签移到卡顶居中不压图标 */
+#sec-pantry .need-tag{top:2px;right:auto;left:50%;transform:translateX(-50%)!important;font-size:9px;padding:0 5px;z-index:2}
+#sec-pantry .pantry-card.need{padding-top:14px}
+/* 右栏5列小卡 */
+@media(min-width:761px){#pantry{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  #pantry .item-noodle{grid-column:span 3!important}}
+/* 4 台面文案在台面内、清晰底 */
+.bowl{background:linear-gradient(180deg,#FFF6E3 0 72%,#C98D54 72% 100%);border-radius:16px;position:relative}
+.bowl-empty p,.bowl-empty small,.bowl-info{background:rgba(255,253,248,.92);border-radius:999px;
+  padding:3px 14px;display:inline-block;color:#4A2C2A}
+.bowl-checklist{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.bowl-checklist span{border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;background:#FFF3DC;border:1.5px solid #EAD9C2}
+.bowl-checklist span.done{background:#EAF7EE;border-color:#35B558;color:#237A3C}
+/* 煮面过头区 */
+.cookbar .over-zone{position:absolute;top:0;bottom:0;background:rgba(240,68,56,.4)}
+.pot-box{cursor:pointer}
+/* 出餐未齐淡绿禁用、齐了实绿；底部一行倒掉/加辣/出餐 */
+.serve-row{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}
+#discard{flex:0 0 auto;min-height:48px}
+#chili{flex:0 0 auto;min-height:48px}
+#serve{flex:1 1 auto;min-height:54px;font-size:20px;font-weight:900;background:#35B558;color:#fff;border-color:#237A3C}
+#serve:disabled{background:#BFE6C9;color:#4E7A5A;border-color:#9FD3AE;opacity:1;cursor:not-allowed;box-shadow:none}
+/* 2 左栏一屏：场景压缩、顾客/票紧凑、工具行钉底可见 */
+@media(min-width:761px){
+  body.phase-service .scene,body.phase-closing .scene{height:clamp(72px,11dvh,104px)!important;flex:0 0 auto}
+  body.phase-service .stage,body.phase-closing .stage{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .stage-block{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
+  .ticket{flex:0 1 auto;min-height:0;overflow:hidden;font-size:13.5px;line-height:1.45;padding:8px 10px}
+  .tool-row{flex:0 0 auto;margin-top:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .tool-row button{min-width:0;font-size:12px;padding:6px 2px;white-space:nowrap}
+  .cust.queue-capsule{padding:2px 10px 6px}
+  .coach{flex:0 0 auto}
+}
+@media(min-width:761px) and (max-height:980px){
+  body.phase-service .scene,body.phase-closing .scene{height:68px!important}
+  .sign-card{padding:6px 12px}.day-card{padding:6px 10px;font-size:13px}
+  .ticket-dish-name{font-size:18px}.spice-stamp{font-size:14px;padding:2px 8px}
+  #sec-pantry .item-icon{font-size:21px}#sec-pantry .item-name{font-size:13px}
+  .bowl svg{max-height:150px}
+}
+/* 备餐：原料整行列表式补货行（图标名称库存+步进输入） */
+body.phase-prep .restock-row{display:flex;align-items:center;gap:8px;background:#FFFDF8;
+  border:1.5px solid #EAD9C2;border-radius:12px;padding:5px 10px;font-size:13.5px;font-weight:700;min-width:0}
+body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;text-align:center;
+  border-radius:999px;border:1.5px solid #EAD9C2;padding:4px 6px;font-weight:900}
+
 </style>
 </head>
 <body>
@@ -1414,7 +1478,7 @@ body.phase-prep #buyRestock{width:100%;height:48px;min-height:48px}
       <h3 class="sec-title"><span><em class="step-badge">02</em>煮面台</span><small>一口锅一次煮一碗，整个煮面台都给这一口锅</small></h3>
       <div class="bowl" id="bowl"></div>
       <div id="pots"></div>
-      <p class="serve-row"><button id="chili">加辣 🌶️ 0/0</button><span class="chili-hint" id="chiliHint">先拿碗，再按订单加辣</span><button class="primary cta" id="serve">上菜</button></p>
+      <p class="serve-row"><button id="discard" type="button">🗑️ 倒掉重做</button><button id="chili">加辣 🌶️ 0/0</button><span class="chili-hint" id="chiliHint">先拿碗，再按订单加辣</span><button class="primary cta" id="serve">出餐</button></p>
     </section>
 
     <section class="panel group tab-panel" id="sec-pantry" role="tabpanel" hidden>
@@ -1642,7 +1706,7 @@ body.phase-prep #buyRestock{width:100%;height:48px;min-height:48px}
 
   // 煮面时机（第11轮）：绿区放宽 40-85，煮速加快（每250ms一跳）
   var COOK_ZONE={lo:40,hi:85};
-  var COOK_TICK_STEP=4.5; // 18%/秒：约2.2秒进绿区，绿区窗口约2.5秒，5.6秒煮烂
+  var COOK_TICK_STEP=2; // 第17轮 8%/秒：5秒进绿区，绿区窗口约5.6秒够点配菜，12.5秒煮烂
   function inCookZone(pct){return pct>=COOK_ZONE.lo&&pct<=COOK_ZONE.hi}
   function cookQuality(cookPct) {
     if (cookPct < 25) return { label: '夹生', factor: 0.45 };
@@ -2029,9 +2093,11 @@ body.phase-prep #buyRestock{width:100%;height:48px;min-height:48px}
     for(var i=0;i<TUTORIAL_STEPS.length;i++)if(done.indexOf(TUTORIAL_STEPS[i].id)<0)return TUTORIAL_STEPS[i];
     return null}
   function completeTutorialStep(done,action){done=(done||[]).slice();
-    var step=nextTutorialStep(done);
-    if(step&&step.id===action){done.push(action);return{done:done,completed:step,next:nextTutorialStep(done)}}
-    return{done:done,completed:null,next:step}}
+    var idx=-1;for(var i=0;i<TUTORIAL_STEPS.length;i++)if(TUTORIAL_STEPS[i].id===action)idx=i;
+    if(idx<0)return{done:done,completed:null,next:nextTutorialStep(done)};
+    var added=null;
+    for(var j=0;j<=idx;j++){if(done.indexOf(TUTORIAL_STEPS[j].id)<0){done.push(TUTORIAL_STEPS[j].id);added=TUTORIAL_STEPS[j]}}
+    return{done:done,completed:added,next:nextTutorialStep(done)}}
   var NEIGHBORS=[
    {id:'bakery',name:'阿芬面包房',icon:'🥐',owner:'阿芬'},
    {id:'tea',name:'老吴茶摊',icon:'🍵',owner:'老吴'},
@@ -2555,7 +2621,7 @@ body.phase-prep #buyRestock{width:100%;height:48px;min-height:48px}
       ? '<div class="bowl-visual">' + bowlSvg(b,S.bowlCookPct!==null,168) + '</div>' +
         '<div class="bowl-info">' + (b.broth ? E.brothById(b.broth).name : '还没选汤底') +
         (b.toppings.length ? ' · ' + b.toppings.map(function (id) { return E.toppingById(id).icon; }).join(' ') : '') +
-        ' · 辣度 ' + b.spice + (selCustomer()?' / 目标 '+selCustomer().spice:'') + ' ' + ('🌶️'.repeat(b.spice) || '不辣') + '</div>'
+        ' · 辣度 ' + b.spice + (selCustomer()?' / 目标 '+selCustomer().spice:'') + ' ' + ('🌶️'.repeat(b.spice) || '不辣') + '</div>' + checklistHtml(b)
       : '<div class="bowl-empty"><span class="bowl-empty-icon">🥣</span>' +
         '<p>台面空着，先「拿碗」</p><small>拿碗 → 选汤底 → 下面煮 → 加配菜 → 上菜</small></div>';
     var need=E.neededFor(selCustomer(),b,S.bowlCookPct!==null);
@@ -2566,8 +2632,8 @@ body.phase-prep #buyRestock{width:100%;height:48px;min-height:48px}
     }).join('');
     var potsEl=$('pots');
     if(potsEl)potsEl.innerHTML=S.pots.map(function(pot,i){
-      return '<div class="pot-box"><div class="pot-head"><span class="pot">🍲</span><span class="pot-name">'+potLabel(i)+'</span><small class="pot-hint">'+potHint(i)+'</small></div>'+
-      '<div class="cookbar"><div class="zone" style="left:'+E.COOK_ZONE.lo+'%;width:'+(E.COOK_ZONE.hi-E.COOK_ZONE.lo)+'%"></div><i data-cookfill="'+i+'" style="width:'+pot.cookPct+'%"></i></div>'+
+      return '<div class="pot-box" data-potcard="'+i+'" title="点锅卡：下面煮 / 再点捞出"><div class="pot-head"><span class="pot">🍲</span><span class="pot-name">'+potLabel(i)+'</span><small class="pot-hint">'+potHint(i)+'</small></div>'+
+      '<div class="cookbar"><div class="over-zone" style="left:'+E.COOK_ZONE.hi+'%;width:'+(100-E.COOK_ZONE.hi)+'%" title="过头区"></div><div class="zone" style="left:'+E.COOK_ZONE.lo+'%;width:'+(E.COOK_ZONE.hi-E.COOK_ZONE.lo)+'%"></div><i data-cookfill="'+i+'" style="width:'+pot.cookPct+'%"></i></div>'+
       '<div class="cooktxt" data-cooktxt="'+i+'">'+cookTxt(pot)+'</div>'+
       '<div class="pot-btns"><button data-cook="'+i+'" '+(!S.bowl||pot.cooking||pot.cooked?'disabled':'')+'>下面煮</button>'+
       '<button data-collect="'+i+'" class="collect-btn'+(pot.cooking&&E.inCookZone(pot.cookPct)?' in-zone':'')+'" '+(!pot.cooking?'disabled':'')+'>'+collectLabel(pot)+'</button></div></div>'}).join('');
@@ -2581,7 +2647,7 @@ body.phase-prep #buyRestock{width:100%;height:48px;min-height:48px}
       ch.classList.toggle('spice-over',!!b&&tgt!==null&&cur>tgt);
       var hint=$('chiliHint');
       if(hint)hint.textContent=!b?'先拿碗，再按订单加辣':tgt===null?'当前 '+cur+' 级，先选顾客看目标':tgt===0?'客人不要辣（0/0），别点加辣':cur<tgt?'还要点 '+(tgt-cur)+' 次加辣（'+cur+'/'+tgt+'）':cur===tgt?'✅ 辣度正好（'+cur+'/'+tgt+'），别再加':'⚠️ 加过头了（'+cur+'/'+tgt+'）';}
-    if(sv){sv.classList.toggle('need',need.ready);sv.textContent=need.ready?'上菜（可以交付了）':'上菜';}
+    if(sv){sv.classList.toggle('need',need.ready);sv.disabled=!need.ready;sv.textContent=need.ready?'出餐（可以交付了）':'出餐（还没做齐）';} var dc=$('discard'); if(dc)dc.disabled=!b&&S.bowlCookPct===null;
   }
 
   function renderPantry() {
@@ -2862,6 +2928,17 @@ body.phase-prep #buyRestock{width:100%;height:48px;min-height:48px}
     floatText((good?'✅ 捞得正好！':'🥢 已捞出 ')+E.cookQuality(pct).label+' '+Math.round(pct)+'%',window.innerWidth/2-90,window.innerHeight/2-60);
     status(potLabel(i)+'已捞出：'+E.cookQuality(pct).label+'（'+Math.round(pct)+'%）'+(good?'，火候正好！':'')); render();
   }
+  function checklistHtml(b){var c=selCustomer();if(!c)return '';
+    var items=[['汤底',b.broth===c.broth],['配菜',c.toppings.every(function(id){return b.toppings.indexOf(id)>=0})],['辣度',b.spice===c.spice],['面条',S.bowlCookPct!==null]];
+    return '<div class="bowl-checklist">'+items.map(function(x){return '<span class="'+(x[1]?'done':'todo')+'">'+(x[1]?'✅':'⬜')+x[0]+'</span>'}).join('')+'</div>';}
+  document.addEventListener('click',function(ev){
+    var card=ev.target.closest&&ev.target.closest('[data-potcard]');
+    if(card&&!ev.target.closest('button')){var i=Number(card.getAttribute('data-potcard'));
+      if(S.pots[i].cooking)collectPotUi(i);else cookPot(i);}});
+  var discardBtn=$('discard');
+  if(discardBtn)discardBtn.onclick=function(){if(!S.bowl&&S.bowlCookPct===null)return;
+    S.bowl=null;S.bowlCookPct=null;S.pots.forEach(function(p,i){E.clearPot(S.pots,i)});
+    status('已倒掉重做，重新拿碗吧（配菜不退回）');sfx('click');render();};
   $('serve').onclick = function () {
     var c = selCustomer();
     if (!c) return toast('先选一位顾客');
@@ -2952,7 +3029,7 @@ body.phase-prep #buyRestock{width:100%;height:48px;min-height:48px}
     if (S.paused) return;
     if (S.pots.some(function(p){return p.cooking})) {
       var burnt=E.tickPots(S.pots,E.COOK_TICK_STEP*fx().cookSpeed*(S.level>=2?1.1:1)*E.difficultyFor(S.settings).cookMul);
-      if(burnt.length){burnt.forEach(function(i){toast(potLabel(i)+'面煮烂了！');sfx('bad')});renderBowl();}
+      if(burnt.length){burnt.forEach(function(i){S.bowlCookPct=100;E.clearPot(S.pots,i);tutorial('collect');toast(potLabel(i)+'面煮烂了，已放进碗：可上菜扣分，或点「倒掉重做」');sfx('bad')});render();}
       else updatePotsDom();
     }
     if (!S.running) return;
