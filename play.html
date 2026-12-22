@@ -1859,6 +1859,76 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
     height:80px!important;min-height:80px!important;flex:none!important}
 }
 
+/* ===== 左栏场景票面轮：场景490满幅/队列不叠标题/票287网格/工具80标签卡内 =====
+   1080高时严格参考数值（场景490=947-48-381-28）；矮屏时定高块按dvh比例
+   收缩（clamp上限即参考值），把高度还给场景，避免动画压成窄带。 */
+@media(min-width:761px){
+  body.phase-service .sign-actions,body.phase-closing .sign-actions{display:none!important}
+  body.phase-service .stage,body.phase-closing .stage{
+    display:grid!important;grid-template-rows:minmax(0,1fr) auto auto;
+    gap:clamp(8px,1.3dvh,14px)!important;height:100%!important;min-height:0!important;overflow:hidden!important}
+  /* 场景：插画满幅，标题/队列/统计三行互不叠压 */
+  body.phase-service .scene,body.phase-closing .scene{
+    display:grid!important;grid-template-rows:auto minmax(0,1fr) auto;
+    min-height:0!important;height:auto!important;position:relative;overflow:hidden;
+    padding:clamp(8px,1.3dvh,14px) 17px!important}
+  body.phase-service .scene-svg,body.phase-closing .scene-svg{
+    position:absolute!important;inset:0!important;opacity:1;z-index:0}
+  body.phase-service .scene-svg svg,body.phase-closing .scene-svg svg{
+    width:100%!important;height:100%!important;display:block}
+  body.phase-service #sceneActors,body.phase-closing #sceneActors{
+    display:block;position:absolute;left:0;right:0;top:0;
+    bottom:clamp(46px,5.83dvh,63px);z-index:1;pointer-events:none;overflow:hidden}
+  #sceneActors .actor{bottom:6px}
+  .scene-head{position:relative;z-index:2;flex:none;margin:0 0 clamp(4px,.74dvh,8px)!important}
+  .scene-head strong{font-size:clamp(20px,2.59dvh,28px)!important}
+  .scene-head span{font-size:clamp(12px,1.39dvh,15px)!important}
+  body.phase-service .customers,body.phase-closing .customers{
+    position:relative;z-index:2;display:flex!important;flex-direction:column;
+    gap:clamp(4px,.93dvh,10px);min-height:0!important;overflow:hidden!important}
+  .cust.queue-capsule,body.phase-service .cust.queue-capsule,body.phase-closing .cust.queue-capsule{
+    flex:1 1 0!important;min-height:0!important;max-height:48px!important;height:auto!important;
+    align-items:center;overflow:hidden}
+  .cust.queue-capsule .face svg{width:clamp(22px,2.78dvh,30px);height:clamp(22px,2.78dvh,30px)}
+  body.phase-service .service-summary,body.phase-closing .service-summary{
+    position:relative;z-index:2;flex:none!important;
+    height:clamp(46px,5.83dvh,63px)!important;min-height:clamp(46px,5.83dvh,63px)!important;
+    margin:clamp(4px,.93dvh,10px) 0 0!important}
+  body.phase-service .event-banner,body.phase-closing .event-banner{
+    height:clamp(38px,4.44dvh,48px)!important;min-height:clamp(38px,4.44dvh,48px)!important}
+  /* 票+工具：矮屏按比例收缩，1080时287+14+80=381 */
+  body.phase-service .stage-block,body.phase-closing .stage-block{
+    display:grid!important;grid-template-rows:auto auto;
+    gap:clamp(8px,1.3dvh,14px);height:auto!important;min-height:0!important;overflow:hidden!important}
+  body.phase-service .ticket,body.phase-closing .ticket{
+    height:clamp(228px,26.57dvh,287px)!important;min-height:0!important;
+    padding:clamp(10px,1.48dvh,16px) 20px!important;gap:clamp(3px,.46dvh,5px)!important;
+    display:flex;flex-direction:column;overflow:hidden}
+  /* 菜品行三列网格：菜图70 / 菜名弹性 / 邮票80 并排不遮 */
+  .ticket-dish{display:grid!important;grid-template-columns:70px minmax(0,1fr) 80px;
+    align-items:center;gap:10px;min-width:0}
+  .ticket-dish-icon{width:70px!important;height:45px!important;flex:none}
+  .ticket-dish-main{min-width:0;overflow:hidden;display:flex;flex-direction:column}
+  .ticket-dish-name{font-size:28px!important;line-height:1.15;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .ticket-price{font-size:17px!important;white-space:nowrap}
+  .spice-stamp{width:80px!important;height:clamp(68px,8.52dvh,92px)!important;
+    flex:none;margin:0!important;overflow:hidden}
+  .spice-stamp strong{font-size:clamp(28px,3.52dvh,38px)!important}
+  .spice-stamp small{white-space:nowrap}
+  .topping-capsule{min-height:clamp(28px,3.52dvh,38px)!important}
+  .ticket .dim{font-size:12.5px;line-height:1.25}
+  .ticket-patience{flex:none;margin-top:auto}
+  .ticket [data-bargain]{min-height:30px!important;height:30px}
+  /* 底部工具80：标签16允许换行，始终在卡内 */
+  body.phase-service .tool-row,body.phase-closing .tool-row{
+    height:clamp(64px,7.41dvh,80px)!important;min-height:clamp(64px,7.41dvh,80px)!important;flex:none!important}
+  .tool-row button{min-width:0;overflow:hidden;height:100%!important;min-height:0!important;
+    font-size:clamp(20px,2.22dvh,24px)!important;padding:4px 2px!important;gap:2px}
+  .tool-row button span{display:block;max-width:100%;font-size:16px!important;line-height:1.15;
+    white-space:normal;overflow-wrap:anywhere;text-align:center}
+}
+
 </style>
 </head>
 <body>
@@ -3084,8 +3154,8 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
     var wait=Math.max(0,Math.ceil(c.patienceLeft));
     var lines = ['<div class="ticket-head"><span>🧾 订单票</span><span class="ticket-wait">'+c.name+(c.isRegular?' 💛熟客':'')+'</span></div>'];
     lines.push('<div class="ticket-row ticket-dish"><span class="ticket-dish-icon">'+'🍜'+'</span>'+
-      '<span class="ticket-dish-main"><span class="ticket-dish-name">'+mark(b&&b.broth===c.broth)+' '+broth.name+'面</span>'+
-      '<span class="ticket-price">¥'+E.orderPrice(c)+'</span></span>'+
+      '<span class="ticket-dish-main"><span class="ticket-dish-name">'+broth.name+'面</span>'+
+      '<span class="ticket-price">'+mark(b&&b.broth===c.broth)+' ¥'+E.orderPrice(c)+'</span></span>'+
       '<span class="spice-stamp'+(b&&b.spice===c.spice?' done':'')+'"><small>辣度</small><strong>'+c.spice+'</strong>'+
       '<small class="ticket-spice-num">已加 '+(b?b.spice:0)+' / 目标 '+c.spice+'</small></span></div>');
     lines.push('<div class="ticket-row ticket-toppings"><span class="ticket-label">配菜</span><span class="topping-capsules">'+
