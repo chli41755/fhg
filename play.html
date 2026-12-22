@@ -1378,6 +1378,35 @@ body.phase-prep .restock-row{display:flex;align-items:center;gap:8px;background:
 body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;text-align:center;
   border-radius:999px;border:1.5px solid #EAD9C2;padding:4px 6px;font-weight:900}
 
+/* ===== 第17轮补丁：实机剩余缺陷 ===== */
+/* 1 配菜卡不压扁：行高下限+文字行高固定，徽标完整不截断 */
+#pantry{grid-auto-rows:minmax(66px,1fr)!important;gap:6px}
+#sec-pantry .pantry-card{overflow:visible!important;min-height:66px;padding:13px 2px 4px;gap:0}
+#sec-pantry .item-icon{flex:0 0 auto;font-size:19px;line-height:1.15!important}
+#sec-pantry .item-name{flex:0 0 auto;line-height:1.25!important;font-size:13.5px}
+#sec-pantry .item-stock{flex:0 0 auto;line-height:1.25!important;font-size:11px}
+#sec-pantry .need-tag{width:max-content;max-width:none;overflow:visible;white-space:nowrap;
+  top:-7px;left:50%;font-size:10px;line-height:1.4;padding:0 7px;z-index:3}
+#sec-pantry .pantry-card.need{padding-top:13px}
+.bowl-broth-grid .pantry-card{min-height:66px}
+/* 2 左栏一屏：4顾客时压缩场景/胶囊/票，工具行钉底始终可见 */
+@media(min-width:761px){
+  body.phase-service .scene,body.phase-closing .scene{height:clamp(52px,7dvh,72px)!important}
+  .customers{flex:0 1 auto;min-height:0;overflow:hidden}
+  .cust.queue-capsule{padding:1px 10px 5px;min-height:0}
+  .cust.queue-capsule .face svg{width:20px;height:20px}
+  .service-summary{flex:0 0 auto;padding:2px 8px;font-size:12.5px}
+  .ticket{flex:0 1 auto;min-height:0;overflow:hidden;padding:6px 10px;font-size:12.5px;line-height:1.4}
+  .ticket-dish-name{font-size:17px}
+  body.phase-service .tool-row,body.phase-closing .tool-row{position:sticky;bottom:0;z-index:5;
+    flex:0 0 auto;margin-top:auto;background:#FFF7EC;padding:6px 0 2px}
+}
+/* 3 r17p toast left bottom：避开底部出餐/确认按钮，不压标题 */
+.toast{left:14px!important;right:auto!important;bottom:14px!important;transform:translateY(12px)!important;
+  max-width:min(420px,calc(100vw - 28px));text-align:left}
+.toast.show{transform:translateY(0)!important}
+.float-txt{max-width:min(420px,calc(100vw - 48px));white-space:normal}
+
 </style>
 </head>
 <body>
@@ -1705,8 +1734,8 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
   }
 
   // 煮面时机（第11轮）：绿区放宽 40-85，煮速加快（每250ms一跳）
-  var COOK_ZONE={lo:40,hi:85};
-  var COOK_TICK_STEP=2; // 第17轮 8%/秒：5秒进绿区，绿区窗口约5.6秒够点配菜，12.5秒煮烂
+  var COOK_ZONE={lo:35,hi:88};
+  var COOK_TICK_STEP=1.5; // 第17轮补丁 6%/秒：约5.8秒进绿区，绿区35-88窗口约8.8秒，慢操作也来得及
   function inCookZone(pct){return pct>=COOK_ZONE.lo&&pct<=COOK_ZONE.hi}
   function cookQuality(cookPct) {
     if (cookPct < 25) return { label: '夹生', factor: 0.45 };
@@ -2085,7 +2114,7 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
    {id:'broth',icon:'🍲',target:'broth',text:'看订单票「汤底」一行，点红框标出的汤底'},
    {id:'topping',icon:'🥩',target:'topping',text:'看右侧「03 配菜」，点红框配菜卡片（整张卡都能点）'},
    {id:'cook',icon:'🔥',target:'cook',text:'回「营业台」点「下面煮」'},
-   {id:'collect',icon:'🥢',target:'collect',text:'进度条进绿色区（40–85%）时点「捞出」'},
+   {id:'collect',icon:'🥢',target:'collect',text:'进度条进绿色区（35–88%）时点「捞出」'},
    {id:'serve',icon:'⭐',target:'serve',text:'配料辣度对齐后点「上菜」'}
   ];
   function nextTutorialStep(done){done=done||[];
@@ -2412,7 +2441,7 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
     var r=E.parseSave(raw);if(!r.ok)return false;applySave(r.state);return true}catch(e){return false}}
   function gainXp(n){var before=S.level;S.xp+=n;S.level=E.levelForXp(S.xp);
     if(S.level>before){S.pots=E.makePots(1);
-      sfx('levelup');floatText('🎉 升级 Lv'+S.level+'！解锁：'+E.unlocksForLevel(S.level).slice(-1)[0],window.innerWidth/2-120,140);
+      sfx('levelup');floatText('🎉 升级 Lv'+S.level+'！解锁：'+E.unlocksForLevel(S.level).slice(-1)[0],24,window.innerHeight-120);
       status('升级到 Lv'+S.level+'！已解锁：'+E.unlocksForLevel(S.level).join('、'))}}
   function goalTick(type,amount){E.goalEvent(S.goals,type,amount).forEach(function(g){
     sfx('goal');status('每日目标完成：'+g.label+'，点「领取¥'+g.reward+'」拿奖励')})}
@@ -2429,7 +2458,7 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
       checkinStreak:S.checkin.streak,maxAffection:maxAff},S.achievements);
     S.achievements=r.unlocked;
     r.newly.forEach(function(a){sfx('levelup');
-      floatText('🏆 成就解锁：'+a.name,window.innerWidth/2-110,110);
+      floatText('🏆 成就解锁：'+a.name,24,window.innerHeight-120);
       status('🏆 成就解锁「'+a.name+'」：'+a.desc)});
     if(r.newly.length)saveGame(true);
   }
@@ -2587,7 +2616,7 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
         var done=b&&b.toppings.indexOf(id)>=0, t=E.toppingById(id);
         return '<span class="topping-capsule'+(done?' done':' missing')+'">'+(done?'✅':'⬜')+' '+t.icon+t.name+'</span>';
       }).join(''):'<span class="topping-capsule">无配菜</span>')+'</span></div>');
-    lines.push('<div class="ticket-row">'+mark(S.bowlCookPct!==null)+' <span class="ticket-label">面条</span> 煮到绿色区（40–85%）捞出</div>');
+    lines.push('<div class="ticket-row">'+mark(S.bowlCookPct!==null)+' <span class="ticket-label">面条</span> 煮到绿色区（35–88%）捞出</div>');
     lines.push('<div class="ticket-row ticket-patience"><span class="ticket-label">耐心</span>'+
       '<span class="patience-bar"><i data-patience-fill style="width:'+pct+'%" class="'+(pct<30?'low':'')+'"></i></span>'+
       '<span class="patience-txt">还等 <strong data-ticket-wait2>'+wait+'</strong> 秒</span></div>');
@@ -2600,7 +2629,7 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
   }
 
   function potLabel(i){return '煮面锅'}
-  function potHint(i){return '一口锅一次煮一碗 · 绿色区 40–85% 捞出'}
+  function potHint(i){return '一口锅一次煮一碗 · 绿色区 35–88% 捞出'}
   function cookTxt(pot){return pot.cooking?(E.inCookZone(pot.cookPct)?'✅ 到绿色区了，现在捞！':'煮面中 '+Math.round(pot.cookPct)+'%…（40% 进绿色区）'):pot.cooked?'已捞出待上菜（'+Math.round(pot.cookPct)+'%，'+E.cookQuality(pot.cookPct).label+'）':'空锅'}
   function collectLabel(pot){return pot.cooking&&E.inCookZone(pot.cookPct)?'🥢 现在捞出！':'捞出'}
   // 煮面 tick 只原地更新进度条/文字/按钮状态，不重建按钮节点（否则点击被重绘吃掉）
@@ -2809,7 +2838,7 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
     }
     if(tool==='goals'){var txt=S.goals.map(function(g){return g.icon+g.label+' '+g.progress+'/'+g.target+(g.claimed?'（已领取）':'')}).join('；');
       status('🎯 今日目标：'+txt); return;}
-    if(tool==='help'){status('📖 流程：①右侧01拿碗选红框汤底 ②中间02下面煮，绿色区40–85%捞出 ③右侧03点红框配菜卡片加入（整张卡都能点） ④加辣对准订单辣度 ⑤上菜交付。');
+    if(tool==='help'){status('📖 流程：①右侧01拿碗选红框汤底 ②中间02下面煮，绿色区35–88%捞出 ③右侧03点红框配菜卡片加入（整张卡都能点） ④加辣对准订单辣度 ⑤上菜交付。');
       return;}
     if(tool==='delivery'){$('deliveryBtn').click(); return;}
     if(tool==='end'){endDay(); return;}
@@ -2957,7 +2986,7 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
     goalTick('serve',1); goalTick('earn',income); if(r.score>=90)goalTick('perfect',1);
     gainXp(Math.round(E.xpGain(r.score)*fx().xpMul));
     var newRecipe=E.checkRecipeUnlock(c,r.score,S.collection);
-    if(newRecipe)setTimeout(function(){floatText('📖 图鉴解锁：'+newRecipe.name,window.innerWidth/2-110,120);status('菜谱图鉴解锁「'+newRecipe.name+'」！')},500); sfx(r.score>=90?'perfect':r.score>=55?'coin':'bad');
+    if(newRecipe)setTimeout(function(){floatText('📖 图鉴解锁：'+newRecipe.name,24,window.innerHeight-120);status('菜谱图鉴解锁「'+newRecipe.name+'」！')},500); sfx(r.score>=90?'perfect':r.score>=55?'coin':'bad');
     var rev=E.makeReview(c.name,r.score,r.notes,S.day); rev.id=S.nextReviewId++;
     S.reviews.unshift(rev);
     flyBowl(c.id,{broth:S.bowl.broth,toppings:S.bowl.toppings.slice(),spice:S.bowl.spice});
