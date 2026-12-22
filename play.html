@@ -1612,6 +1612,187 @@ body.phase-prep .restock-row input{margin-left:auto;width:64px;flex:0 0 auto;tex
   .toast{left:auto!important;right:16px!important;bottom:86px!important;max-width:min(360px,34vw)}
 }
 
+/* ===== 左栏实测参数轮（1890x1080测量，中文微调；只改左栏） =====
+   顶栏92 / 内容947 / 底#FFF6EC / 左外距28 / 正文#40251A / 次级#8A6F5C / 圆角16-20 / 边#E8CDB8
+   备餐左栏722宽38%滚动吸底；营业左栏522宽28%不滚动，场景弹性、其余定高。
+   去掉引导大块空白红框：coach 改悬浮小卡，不占左栏高度。 */
+@media(min-width:761px){
+  body{background:#FFF6EC;color:#40251A}
+  .top.hud{height:92px!important;min-height:92px!important;box-sizing:border-box}
+  .layout.shell{height:calc(100dvh - 92px)!important;box-sizing:border-box;
+    padding:16px 28px 25px!important;gap:14px!important;align-items:stretch!important;
+    grid-template-columns:minmax(0,38fr) minmax(0,62fr)!important}
+  body.phase-service .layout.shell,body.phase-closing .layout.shell{
+    grid-template-columns:minmax(0,28fr) minmax(0,32fr) minmax(0,40fr)!important}
+  .stage{height:100%!important;min-height:0!important;color:#40251A}
+  /* 引导：悬浮小卡，不占栏高、无大块空白红框 */
+  .coach{position:fixed!important;left:28px;bottom:128px;z-index:45;width:min(480px,36vw);
+    max-height:118px;overflow:auto;margin:0!important;padding:10px 14px!important;
+    background:#FFFDF8;border:1.5px solid #E8CDB8!important;border-radius:16px;
+    box-shadow:0 10px 26px rgba(64,37,26,.22);font-size:14px;line-height:1.45}
+  .coach[hidden]{display:none!important}
+  /* ---------- 备餐左栏：滚动 + 吸底 ---------- */
+  body.phase-prep .stage{display:flex!important;flex-direction:column;gap:14px!important;
+    overflow-y:auto!important;overflow-x:hidden!important;padding:0 2px 0 0!important;scrollbar-width:thin}
+  body.phase-prep .stage>*{flex:0 0 auto}
+  /* 店招260 圆角20 内距30 红#D93A2B */
+  body.phase-prep .sign-card{height:260px!important;min-height:260px!important;flex:0 0 260px!important;
+    border-radius:20px!important;padding:30px!important;background:#D93A2B!important;
+    display:flex;flex-direction:column;justify-content:space-between;gap:4px;overflow:hidden}
+  body.phase-prep .sign-eyebrow{font-size:16px;letter-spacing:3px;color:#FFE9C9;font-weight:800}
+  body.phase-prep .sign-name{font-size:44px!important;line-height:1.1;font-weight:900;color:#fff}
+  body.phase-prep .sign-meta{font-size:16px;gap:12px;align-items:center}
+  body.phase-prep .sign-lv{height:36px;display:inline-flex;align-items:center;padding:0 16px;
+    border-radius:999px;background:#FFF3DC;color:#C92A24;font-size:16px;font-weight:900}
+  body.phase-prep .sign-chapter{font-size:16px;color:#FFE9C9;font-weight:700;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.phase-prep .xp-bar{width:385px;max-width:100%;height:7px!important;border-radius:999px;
+    background:rgba(64,37,26,.35);overflow:hidden}
+  body.phase-prep .xp-bar i{display:block;height:100%;background:#FFC93C;border-radius:999px}
+  body.phase-prep .sign-xp{font-size:16px;font-weight:800;color:#fff}
+  /* 胶囊排距14高52宽126-166间距10全圆红#E2483D底影4白粗17，吉祥物70宽 */
+  body.phase-prep .sign-actions{display:flex;gap:10px;align-items:center;height:52px;flex:0 0 52px!important}
+  body.phase-prep .sign-actions button{flex:1 1 126px;max-width:166px;min-width:0;height:52px!important;
+    min-height:52px;border-radius:999px;border:0;background:#E2483D;color:#fff;
+    font-size:17px;font-weight:900;box-shadow:0 4px 0 #B92C16;white-space:nowrap;padding:0 8px}
+  body.phase-prep .sign-mascot{flex:0 0 70px;width:70px;text-align:center;font-size:54px;line-height:1}
+  /* 插画175x135居中无框上下20（不压扁、不铺满） */
+  body.phase-prep .scene{height:175px!important;flex:0 0 175px!important;width:100%;
+    background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+    overflow:visible!important;position:relative;margin:0!important}
+  body.phase-prep .scene-svg{position:static!important;width:175px;height:135px;margin:20px auto}
+  body.phase-prep .scene-svg svg{width:175px!important;height:135px!important;display:block}
+  body.phase-prep .scene-tag,body.phase-prep #sceneActors{display:none!important}
+  /* 当日卡245奶油白虚线圆角20内距28 */
+  body.phase-prep .day-card{height:245px!important;min-height:245px!important;flex:0 0 245px!important;
+    background:#FFFDF8;border:2px dashed #E8CDB8;border-radius:20px;padding:28px!important;
+    display:flex;flex-direction:column;gap:6px;overflow:hidden}
+  body.phase-prep .day-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  body.phase-prep .day-big{font-size:36px!important;font-weight:900;color:#40251A;line-height:1.1}
+  body.phase-prep .day-head strong{font-size:15px;letter-spacing:2px;color:#8A6F5C;font-weight:900;white-space:nowrap}
+  body.phase-prep .day-weather-card{flex:0 0 85px;background:#FFF6DA;border-radius:16px;padding:8px 16px;
+    display:flex;flex-direction:column;justify-content:center;gap:1px;overflow:hidden}
+  body.phase-prep .day-weather-card span{font-size:20px;font-weight:900;color:#40251A;line-height:1.2}
+  body.phase-prep .day-weather-card small{font-size:17px;font-weight:700;color:#8A6F5C;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.phase-prep .day-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 14px;font-size:13.5px;color:#8A6F5C}
+  body.phase-prep .day-grid span{display:flex;justify-content:space-between;gap:8px;line-height:1.45}
+  body.phase-prep .day-grid strong{color:#40251A}
+  body.phase-prep .day-fixed{margin-top:auto;font-size:17px;font-weight:800;color:#40251A;
+    display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;line-height:1.3}
+  body.phase-prep .day-fixed strong{color:#D93A2B;font-size:19px}
+  body.phase-prep .day-fixed small{font-size:13px;color:#8A6F5C;font-weight:700}
+  /* 吸底提示16 主按钮77圆角16距底25红渐变白粗24 */
+  body.phase-prep .prep-footer{position:sticky!important;bottom:0;z-index:6;margin-top:auto!important;
+    height:auto!important;min-height:0;padding:6px 0 0!important;background:#FFF6EC;
+    display:flex;flex-direction:column}
+  body.phase-prep .prep-footer .status-line{min-height:22px;margin:0 0 6px;text-align:center;
+    font-size:16px;color:#8A6F5C;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.phase-prep .prep-open{width:100%;height:77px!important;min-height:77px!important;border-radius:16px!important;
+    border:0;background:linear-gradient(180deg,#F0563F,#D93A2B);color:#fff;
+    font-size:24px;font-weight:900;box-shadow:0 5px 0 #B92C16}
+  /* ---------- 营业左栏：不滚动，场景弹性其余定高 ---------- */
+  body.phase-service .stage,body.phase-closing .stage{display:flex!important;flex-direction:column;
+    gap:14px!important;overflow:hidden!important;padding:0!important}
+  /* 场景490弹性 圆角20 插画满幅 店名28白粗居中 副15 */
+  body.phase-service .scene,body.phase-closing .scene{flex:1 1 auto!important;min-height:0;height:auto!important;
+    border-radius:20px!important;overflow:hidden;position:relative;padding:14px 17px!important;
+    display:flex;flex-direction:column;margin:0!important}
+  body.phase-service .scene-svg,body.phase-closing .scene-svg{position:absolute;inset:0;opacity:.9}
+  body.phase-service .scene-svg svg,body.phase-closing .scene-svg svg{width:100%;height:100%;display:block}
+  body.phase-service .scene-tag,body.phase-closing .scene-tag{display:none!important}
+  .scene-head{position:relative;z-index:2;display:flex!important;flex-direction:column!important;
+    align-items:center;gap:1px;margin:0 0 10px!important;text-align:center}
+  .scene-head strong{font-size:28px!important;line-height:1.15;color:#fff;font-weight:900;
+    white-space:nowrap;text-shadow:0 2px 8px rgba(64,37,26,.65)}
+  .scene-head span{font-size:15px!important;color:#FFF3DC;font-weight:800;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;max-width:100%;text-shadow:0 1px 5px rgba(64,37,26,.65)}
+  /* 订单胶囊内缩17高48圆角10底#FFEDCB边橙名16平台14倒计时16间距10 */
+  body.phase-service .customers,body.phase-closing .customers{position:relative;z-index:2;
+    display:flex;flex-direction:column;gap:10px;flex:1 1 auto;min-height:0;overflow:hidden}
+  .cust.queue-capsule{position:relative;flex:1 1 0!important;min-height:36px;max-height:48px;height:auto!important;
+    padding:2px 12px 6px!important;border-radius:10px!important;background:#FFEDCB!important;
+    border:2px solid #E8A04C!important;box-shadow:none!important;overflow:hidden}
+  .cust.queue-capsule.sel{background:#FFF6DA!important;border-color:#D93A2B!important}
+  .cust.queue-capsule .face svg{width:32px;height:32px}
+  .cust-main{display:flex;flex-direction:row;align-items:baseline;gap:7px;min-width:0}
+  .cust.queue-capsule .cname{font-size:16px!important;font-weight:900;color:#40251A;white-space:nowrap}
+  .cust-sub{font-size:14px!important;color:#8A6F5C;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cust.queue-capsule .queue-wait{margin-left:auto;text-align:right;line-height:1.1;white-space:nowrap}
+  .cust.queue-capsule .queue-wait strong{font-size:16px!important;color:#D93A2B}
+  .cust.queue-capsule .queue-wait small{font-size:12px;color:#8A6F5C;font-weight:800}
+  .cust.queue-capsule .bar{position:absolute;left:12px;right:12px;bottom:3px;width:auto;height:3px}
+  /* 统计带63桃#EEBD93三等分16粗 */
+  body.phase-service .service-summary,body.phase-closing .service-summary{position:relative;z-index:2;
+    display:grid;grid-template-columns:1fr 1fr 1fr;flex:0 0 63px!important;height:63px!important;
+    margin-top:10px;padding:6px 8px;background:#EEBD93!important;border-radius:14px}
+  .service-summary span{display:flex!important;flex-direction:column!important;align-items:center;
+    justify-content:center;gap:1px;line-height:1.2;color:#40251A}
+  .service-summary strong{font-size:16px!important;color:#40251A;display:block}
+  .service-summary small{font-size:13px;font-weight:800;color:#8A6F5C;display:block;margin:0}
+  /* 事件48白圆角12字16 */
+  body.phase-service .event-banner,body.phase-closing .event-banner{flex:0 0 48px!important;height:48px!important;
+    display:flex;align-items:center;background:#fff!important;border:1.5px solid #E8CDB8;border-radius:12px;
+    padding:0 14px;font-size:16px;font-weight:800;color:#40251A;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* 订单票287 + 底部按钮80（stage-block定高381） */
+  body.phase-service .stage-block,body.phase-closing .stage-block{flex:0 0 381px!important;height:381px!important;
+    min-height:0;display:flex;flex-direction:column;gap:14px;padding:0!important;
+    background:transparent;border:0;box-shadow:none;overflow:visible}
+  body.phase-service .ticket,body.phase-closing .ticket{flex:0 0 287px!important;height:287px!important;
+    min-height:0;overflow:hidden;background:#FFFDF8;border:2px dashed #E8CDB8;border-radius:18px;
+    padding:20px!important;display:flex;flex-direction:column;gap:7px;
+    font-size:16px;line-height:1.4;color:#40251A;margin:0!important}
+  .ticket-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+    font-size:15px!important;color:#8A6F5C;font-weight:900;flex-wrap:nowrap}
+  .ticket-head>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ticket-head .ticket-wait{font-size:18px!important;color:#40251A}
+  .ticket-dish{display:flex;align-items:center;gap:10px;min-width:0}
+  .ticket-dish-icon{flex:0 0 70px!important;width:70px!important;height:45px!important;
+    display:flex;align-items:center;justify-content:center;font-size:32px;
+    background:#FFF6DA;border-radius:10px}
+  .ticket-dish-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+  .ticket-dish-name{font-size:28px!important;font-weight:900;color:#40251A;line-height:1.15;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ticket-price{font-size:17px!important;font-weight:900;color:#D93A2B}
+  .spice-stamp{margin-left:auto;flex:0 0 80px!important;width:80px!important;height:92px!important;
+    border:2.5px dashed #D93A2B;border-radius:14px;background:#FFF6F2;overflow:hidden;padding:3px 2px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;transform:none}
+  .spice-stamp small{font-size:13px;font-weight:900;color:#D93A2B;white-space:nowrap}
+  .spice-stamp strong{font-size:38px!important;line-height:1;color:#D93A2B}
+  .spice-stamp .ticket-spice-num{font-size:11px;white-space:nowrap}
+  .spice-stamp.done{border-color:#79B34A;background:#F0F7E6}
+  .spice-stamp.done strong,.spice-stamp.done small{color:#4E7A2E}
+  .ticket-row{display:flex;align-items:center;gap:7px;flex-wrap:nowrap;min-width:0}
+  .ticket-label{flex:0 0 calc(2em + 16px)!important;white-space:nowrap;text-align:center;
+    background:#FFF6DA;color:#8A6F5C;font-size:15px}
+  .topping-capsules{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+  .topping-capsule{min-height:38px!important;display:inline-flex;align-items:center;
+    padding:4px 12px!important;font-size:16px!important}
+  .ticket .dim{font-size:13.5px;line-height:1.35;color:#8A6F5C}
+  .ticket-patience{margin-top:auto;align-items:center}
+  .patience-bar{flex:1 1 auto;height:7px!important;border-radius:999px;background:#F0E2CE;overflow:hidden}
+  .patience-bar i{display:block;height:100%;background:#79B34A}
+  .patience-bar i.low{background:#D93A2B}
+  .patience-txt{font-size:16px;white-space:nowrap;color:#40251A}
+  /* 底部按钮80高5颗96宽间距10圆角14图标24标签16距底25（layout下内距） */
+  body.phase-service .tool-row,body.phase-closing .tool-row{flex:0 0 80px!important;height:80px!important;
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0!important;padding:0!important;
+    background:transparent;position:static!important}
+  .tool-row button{height:80px!important;min-height:80px!important;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:4px;font-size:24px!important;line-height:1.15;
+    border-radius:14px!important;background:#FFFDF8;border:1.5px solid #E8CDB8;
+    box-shadow:0 4px 0 #E8CDB8;color:#40251A;padding:4px 2px!important}
+  .tool-row button span{font-size:16px!important;font-weight:900;white-space:nowrap}
+  .tool-row button[data-tool="end"]{color:#D93A2B}
+}
+/* 1890宽实测左栏定宽：备餐722 / 营业522 */
+@media(min-width:1700px){
+  .layout.shell{grid-template-columns:722px minmax(0,1fr)!important}
+  body.phase-service .layout.shell,body.phase-closing .layout.shell{
+    grid-template-columns:522px minmax(0,32fr) minmax(0,40fr)!important}
+}
+
 </style>
 </head>
 <body>
