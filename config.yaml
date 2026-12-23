@@ -1,5 +1,5 @@
-# Updated 2026-12-23 19:20 (Beijing) | fetched 1602 deduped 1058 alive 822 kept 67
-# Grades: A=2 B=6 C=59 | A/B in AI group, C daily only
+# Updated 2026-12-24 07:39 (Beijing) | fetched 1474 deduped 990 alive 827 kept 68
+# Grades: A=4 B=8 C=56 | A/B in AI group, C daily only
 mixed-port: 7890
 allow-lan: false
 mode: rule
@@ -19,23 +19,34 @@ dns:
     geoip: true
     geoip-code: CN
 proxies:
-- password: exaxgqkKkd0TAMrCxeonWg==
-  port: 443
-  server: tw4-cdn-route.couldflare-cdn.com
-  sni: tw4-cdn-route.couldflare-cdn.com
+- port: 443
+  server: 154.26.138.236
+  skip-cert-verify: true
   tls: true
   type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  udp: true
-  name: '[A] 台湾 3-6MB/s 788061'
-- server: dl.shayanshopsoftnew.ir
-  port: 27822
-  type: hysteria2
-  password: kimvkvwo4gmzidpy
-  sni: dl.shayanshopsoftnew.ir
-  obfs: salamander
-  obfs-password: eqzkfwjlso4xl4dn
-  name: '[B] 芬兰 3-6MB/s 627e9a'
+  name: '[B] 新加坡 1-3MB/s e6f1f4'
+- password: 'null'
+  port: 443
+  server: 154.26.139.24
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+  name: '[C] 新加坡 1-3MB/s c65833'
+- port: 443
+  server: 154.26.138.233
+  skip-cert-verify: true
+  sni: 154.26.138.233
+  tls: true
+  type: http
+  name: '[B] 新加坡 1-3MB/s 0b994a'
+- port: 443
+  server: 154.26.138.78
+  skip-cert-verify: true
+  sni: 154.26.138.78
+  tls: true
+  type: http
+  name: '[C] 新加坡 1-3MB/s 53164c'
 - port: 443
   server: 154.26.138.253
   skip-cert-verify: true
@@ -58,29 +69,22 @@ proxies:
   type: http
   udp: true
   name: '[C] 巴西 1-3MB/s f28340'
-- type: vless
-  server: 170.62.194.102
+- type: vmess
+  server: score-jpeg-tahoe-viewers.trycloudflare.com
   port: 443
-  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
+  uuid: 430a785b-5eaf-42a8-83c0-7f08aa42639a
+  alterId: 0
+  cipher: auto
   udp: true
-  network: tcp
+  network: ws
   tls: true
-  flow: xtls-rprx-vision
-  servername: anytype.io
+  servername: score-jpeg-tahoe-viewers.trycloudflare.com
   skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
-    short-id: eb3f70d5c2adb308
-  name: '[C] 德国 1-3MB/s a72af6'
-- password: 'null'
-  port: 443
-  server: 159.69.94.125
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: 'null'
-  name: '[C] 德国 1-3MB/s 0d020c'
+  ws-opts:
+    path: /430a785b-5eaf-42a8-83c0-7f08aa42639a-vm
+    headers:
+      Host: score-jpeg-tahoe-viewers.trycloudflare.com
+  name: '[C] 加拿大 1-3MB/s 0fad11'
 - port: 9002
   server: 158.173.154.3
   skip-cert-verify: true
@@ -88,6 +92,21 @@ proxies:
   type: http
   udp: true
   name: '[C] 德国 1-3MB/s ac79fd'
+- port: 8443
+  server: 130.17.13.234
+  skip-cert-verify: true
+  sni: 130.17.13.234
+  tls: true
+  type: http
+  udp: true
+  name: '[C] 德国 1-3MB/s fd2356'
+- type: ss
+  server: 13.39.160.142
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  name: '[C] 德国 1-3MB/s b73867'
 - password: 'null'
   port: 443
   server: 213.109.163.119
@@ -97,28 +116,13 @@ proxies:
   username: 'null'
   udp: true
   name: '[C] 德国 1-3MB/s 61aee7'
-- port: 8443
-  server: 130.17.13.234
+- port: 443
+  server: 141.94.16.250
   skip-cert-verify: true
-  sni: 130.17.13.234
   tls: true
   type: http
   udp: true
-  name: '[C] 德国 1-3MB/s fd2356'
-- password: freeuser1
-  port: 9251
-  server: fr003.freeconnect.link
-  tls: true
-  type: http
-  username: freeuser1
-  name: '[C] 法国 1-3MB/s 03f798'
-- password: freeuser1
-  port: 9251
-  server: fr017.freeconnect.link
-  tls: true
-  type: http
-  username: freeuser1
-  name: '[C] 法国 1-3MB/s 67b649'
+  name: '[C] 法国 1-3MB/s adc915'
 - password: None
   port: 443
   server: 82.66.235.221
@@ -128,13 +132,6 @@ proxies:
   username: ''
   udp: true
   name: '[C] 法国 1-3MB/s cba865'
-- port: 443
-  server: 141.94.16.250
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: '[C] 法国 1-3MB/s adc915'
 - password: freeuser1
   port: 9251
   server: fr012.freeconnect.link
@@ -142,47 +139,46 @@ proxies:
   type: http
   username: freeuser1
   name: '[C] 法国 1-3MB/s 092651'
-- password: ''
-  port: 9002
-  server: 138.199.35.200
-  skip-cert-verify: true
+- password: 0720c874-35e8-11ef-aa88-f23c913c8d2b
+  port: 443
+  server: 12587198-tcxds0-tdq4vj-1l0qa.fr.oshuawei.com
   tls: true
   type: http
+  username: 0720c874-35e8-11ef-aa88-f23c913c8d2b
+  name: '[C] 法国 1-3MB/s 391242'
+- alpn:
+  - h3
+  auth-str: github.com/Alvin9999-newpac/fanqiang
+  down: '20'
+  port: 55668
+  server: 195.154.44.227
+  skip-cert-verify: true
+  type: hysteria
+  up: '20'
+  name: '[B] 法国 1-3MB/s 3539f1'
+- password: freeuser1
+  port: 9251
+  server: ma1-gb.freeconnect.link
+  tls: true
+  type: http
+  username: freeuser1
+  name: '[C] 英国 1-3MB/s 641d95'
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 176.116.32.9
+  type: ss
   udp: true
-  username: ''
-  name: '[C] 美国 1-3MB/s 48fa67'
-- port: 9002
-  server: 138.199.35.196
-  skip-cert-verify: true
-  sni: 138.199.35.196
-  tls: true
-  type: http
-  name: '[C] 美国 1-3MB/s b59586'
-- port: 9002
-  server: 138.199.35.217
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: '[C] 美国 1-3MB/s e738c4'
+  name: '[A] 美国 1-3MB/s ca60a1'
 - password: 'null'
   port: 9002
-  server: 138.199.35.198
+  server: 138.199.35.216
   skip-cert-verify: true
-  sni: 138.199.35.198
   tls: true
   type: http
   username: 'null'
-  name: '[C] 美国 1-3MB/s 6b31c0'
-- password: ''
-  port: 9002
-  server: 138.199.35.197
-  skip-cert-verify: true
-  tls: true
-  type: http
   udp: true
-  username: ''
-  name: '[C] 美国 1-3MB/s 55e5dd'
+  name: '[C] 美国 1-3MB/s e3a32f'
 - password: 'null'
   port: 9002
   server: 138.199.35.202
@@ -195,13 +191,70 @@ proxies:
   name: '[C] 美国 1-3MB/s 6d6f02'
 - password: ''
   port: 9002
-  server: 138.199.35.201
+  server: 138.199.35.212
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
   username: ''
-  name: '[C] 美国 1-3MB/s 92bc2e'
+  name: '[C] 美国 1-3MB/s 12a108'
+- password: None
+  port: 9002
+  server: 138.199.35.219
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+  name: '[C] 美国 1-3MB/s 86eda7'
+- port: 9002
+  server: 138.199.35.215
+  skip-cert-verify: true
+  sni: 138.199.35.215
+  tls: true
+  type: http
+  name: '[C] 美国 1-3MB/s faf754'
+- port: 9002
+  server: 138.199.35.196
+  skip-cert-verify: true
+  sni: 138.199.35.196
+  tls: true
+  type: http
+  name: '[C] 美国 1-3MB/s b59586'
+- port: 9002
+  server: 138.199.35.218
+  skip-cert-verify: true
+  sni: 138.199.35.218
+  tls: true
+  type: http
+  udp: true
+  name: '[C] 美国 1-3MB/s 8c441a'
+- password: None
+  port: 9002
+  server: 138.199.35.210
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: '[C] 美国 1-3MB/s 5882b4'
+- password: ''
+  port: 9002
+  server: 138.199.35.200
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  name: '[C] 美国 1-3MB/s 48fa67'
+- password: 'null'
+  port: 9002
+  server: 138.199.35.198
+  skip-cert-verify: true
+  sni: 138.199.35.198
+  tls: true
+  type: http
+  username: 'null'
+  name: '[C] 美国 1-3MB/s 6b31c0'
 - password: 'null'
   port: 9002
   server: 138.199.35.206
@@ -212,30 +265,28 @@ proxies:
   name: '[C] 美国 1-3MB/s fb5e2f'
 - password: 'null'
   port: 9002
+  server: 138.199.35.199
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
+  name: '[C] 美国 1-3MB/s 0d2d7a'
+- password: 'null'
+  port: 9002
   server: 138.199.35.195
   skip-cert-verify: true
   tls: true
   type: http
   username: 'null'
   name: '[C] 美国 1-3MB/s ded36b'
-- password: None
-  port: 9002
-  server: 138.199.35.219
+- port: 9002
+  server: 138.199.35.217
   skip-cert-verify: true
   tls: true
   type: http
-  username: 'null'
   udp: true
-  name: '[C] 美国 1-3MB/s 86eda7'
-- password: None
-  port: 9002
-  server: 138.199.35.216
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: 'null'
-  udp: true
-  name: '[C] 美国 1-3MB/s 9c58d8'
+  name: '[C] 美国 1-3MB/s e738c4'
 - password: 'null'
   port: 9002
   server: 138.199.35.220
@@ -244,46 +295,6 @@ proxies:
   type: http
   username: 'null'
   name: '[C] 美国 1-3MB/s b91c8c'
-- password: ''
-  port: 9002
-  server: 138.199.35.203
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: ''
-  udp: true
-  name: '[C] 美国 1-3MB/s 518e03'
-- password: None
-  port: 9002
-  server: 138.199.35.211
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: 'null'
-  name: '[C] 美国 1-3MB/s e4d245'
-- port: 9002
-  server: 138.199.35.215
-  skip-cert-verify: true
-  sni: 138.199.35.215
-  tls: true
-  type: http
-  name: '[C] 美国 1-3MB/s faf754'
-- password: None
-  port: 9002
-  server: 138.199.35.210
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: '[C] 美国 1-3MB/s 5882b4'
-- port: 9002
-  server: 138.199.35.218
-  skip-cert-verify: true
-  sni: 138.199.35.218
-  tls: true
-  type: http
-  udp: true
-  name: '[C] 美国 1-3MB/s 8c441a'
 - password: ''
   port: 9002
   server: 138.199.35.207
@@ -295,60 +306,39 @@ proxies:
   name: '[C] 美国 1-3MB/s 73572c'
 - password: ''
   port: 9002
-  server: 138.199.35.212
+  server: 138.199.35.201
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
   username: ''
-  name: '[C] 美国 1-3MB/s 12a108'
-- port: 9002
-  server: 138.199.35.205
+  name: '[C] 美国 1-3MB/s 92bc2e'
+- password: None
+  port: 9002
+  server: 138.199.35.211
   skip-cert-verify: true
   tls: true
   type: http
-  name: '[C] 美国 1-3MB/s 7406cb'
-- port: 443
-  server: 154.26.138.78
-  skip-cert-verify: true
-  sni: 154.26.138.78
-  tls: true
-  type: http
-  name: '[C] 新加坡 <1MB/s 53164c'
-- port: 443
-  server: 154.26.138.233
-  skip-cert-verify: true
-  sni: 154.26.138.233
-  tls: true
-  type: http
-  name: '[B] 新加坡 <1MB/s 0b994a'
-- name: '[A] 🇸🇬SG_1|1.8MB/s'
-  port: 9443
-  server: 149.88.99.209
+  username: 'null'
+  name: '[C] 美国 1-3MB/s e4d245'
+- password: ''
+  port: 9002
+  server: 138.199.35.203
   skip-cert-verify: true
   tls: true
   type: http
+  username: ''
   udp: true
-  x-toolall-mihomo: true
-- name: '[C] 🇯🇵JP_2|1.6MB/s'
-  password: EGJDy5Kg
-  port: 42000
-  server: 103.248.150.50
-  type: socks5
-  username: paZFN3JA
-- name: '[C] 🇯🇵JP_3|2.0MB/s'
-  password: EGJDy5Kg
-  port: 42000
-  server: 103.248.150.66
-  type: socks5
-  username: paZFN3JA
-- name: '[C] 🇯🇵JP_4|4.2MB/s'
-  password: J5rM2xL9
-  port: '42000'
-  server: 103.248.150.238
-  skip-cert-verify: true
-  type: socks5
-  username: tB4vN7qP
+  name: '[C] 美国 1-3MB/s 518e03'
+- name: '[A] 🇹🇼TW_1|2.7MB/s'
+  password: exaxgqkKkd0TAMrCxeonWg==
+  port: 1443
+  server: twmoon1-cdn-route.couldflare-cdn.com
+  skip-cert-verify: false
+  sni: twmoon1-cdn-route.couldflare-cdn.com
+  tls: true
+  type: http
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
 - name: '[C] JP - zhuhai.uk'
   type: http
   server: fan.571589.xyz
@@ -356,162 +346,159 @@ proxies:
   username: 'null'
   password: 'null'
   tls: true
-  skip-cert-verify: true
+  sni: fan.571589.xyz
+- name: '[A] JP - zhuhai.uk 02'
+  type: http
+  server: jpgmo102-cdn-route.couldflare-cdn.com
+  port: 443
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  password: exaxgqkKkd0TAMrCxeonWg==
+  tls: true
 - name: '[C] HK - zhuhai.uk'
   type: http
-  server: fan.240104.xyz
+  server: 202.85.53.25
   port: 443
-  username: 'null'
-  password: 'null'
   tls: true
-- name: '[C] SG - zhuhai.uk'
-  type: socks5
-  server: 66.80.2.252
-  port: 62000
-  username: usereb7d
-  password: c0a34a
-- name: '[C] SG - zhuhai.uk 02'
+  sni: 202.85.53.25
+  skip-cert-verify: true
+- name: '[C] HK - zhuhai.uk 02'
   type: http
-  server: 154.26.139.24
+  server: 151.242.183.28
   port: 443
   tls: true
+  skip-cert-verify: true
+- name: '[A] JP - zhuhai.uk 03'
+  type: http
+  server: jpgmo101-cdn-route.couldflare-cdn.com
+  port: 443
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  password: exaxgqkKkd0TAMrCxeonWg==
+  tls: true
+  sni: jpgmo101-cdn-route.couldflare-cdn.com
   skip-cert-verify: true
 - name: '[C] 🇯🇵 日本 01'
   type: ss
-  server: 8.211.130.59
+  server: 8.216.9.42
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[C] 🇯🇵 日本 03'
-  type: ss
-  server: 8.209.249.190
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[B] 🇯🇵 日本 04'
-  type: ss
-  server: 47.74.18.249
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[C] 🇯🇵 日本 05'
-  type: ss
-  server: 8.216.9.154
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[C] 🇸🇬 新加坡 01'
-  type: ss
-  server: 149.88.107.74
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[C] 🇸🇬 新加坡 02'
-  type: ss
-  server: 149.88.107.47
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[C] 🇯🇵 日本 08'
-  type: ss
-  server: 8.216.14.14
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[C] 🇯🇵 日本 09'
-  type: ss
-  server: 8.216.6.223
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[C] 🇭🇰 香港 01'
-  type: ss
-  server: 151.247.44.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[C] 🇯🇵 日本 10'
+- name: '[C] 🇯🇵 日本 02'
   type: ss
   server: 8.216.17.52
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[C] 🇸🇬 新加坡 03'
+- name: '[C] 🇯🇵 日本 03'
+  type: ss
+  server: 47.74.17.125
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: '[C] 🇯🇵 日本 04'
+  type: ss
+  server: 8.209.249.190
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: '[C] 🇯🇵 日本 05'
+  type: ss
+  server: 8.216.18.189
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: '[C] 🇯🇵 日本 06'
+  type: ss
+  server: 8.216.7.10
+  port: 6666
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: '[C] 🇯🇵 日本 07'
+  type: ss
+  server: 8.216.6.223
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: '[C] 🇸🇬 新加坡 01'
+  type: ss
+  server: 149.88.107.47
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[B] 🇯🇵 日本 08'
+  type: trojan
+  server: logical-kodiak.otter826.click
+  port: 443
+  password: UX82473651
+  udp: true
+  skip-cert-verify: true
+  sni: logical-kodiak.otter826.click
+- name: '[C] 🇸🇬 新加坡 02'
   type: ss
   server: 158.173.142.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[C] 🇸🇬 新加坡 04'
-  type: vmess
-  server: 158.173.142.208
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[B] 🇯🇵 日本 11'
+- name: '[B] 🇯🇵 日本 10'
   type: ss
-  server: 8.209.221.90
+  server: 8.216.14.94
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
 - name: '[C] 🇭🇰 香港 02'
-  type: trojan
-  server: 152.175.12.244
-  port: 55619
-  password: ec372a36-5e22-4901-84dc-a1b1f68bcb20
-  udp: true
+  type: hysteria2
+  server: 103.73.67.112
+  port: 8402
+  password: c877423b-e4de-4dfc-a256-58fb77d3e0bf
   skip-cert-verify: true
-  sni: www.biliimg.com
-- name: '[C] [Eternity] 🇨🇳TW-136.176.200.9-0197 | 65.747MB | 324ms'
-  server: 136.176.200.9
-  port: 19999
+- name: '[C] 🇸🇬 新加坡 03'
   type: ss
+  server: 149.88.106.74
+  port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[C] [Eternity] 🇨🇳TW-136.176.200.18-0311 | 68.147MB | 330ms'
+  udp: true
+- name: '[C] [Eternity] 🇨🇳TW-136.176.200.18-0220 | 87.357MB | 409ms'
   server: 136.176.200.18
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[C] [Eternity] 🇨🇳TW-136.176.200.9-0222 | 70.902MB | 410ms'
+  server: 136.176.200.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - cipher: aes-256-gcm
-  name: '[C] [ermaozi] 新加坡3|@ripaojiedian | 510ms'
+  name: '[C] [ermaozi] 🇸🇬[www.v2nodes.com] ss-SG-1615... #1 | 598ms'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 158.173.142.209
+  server: 149.88.107.74
   type: ss
-  udp: true
-- name: '[C] [ermaozi] ProxyPool | 🇭🇰 香港 | HKG 2 | 622ms'
-  server: 8.217.1.203
-  port: 8443
-  type: vless
-  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
-    short-id: 0bf55f64
-  servername: www.apple.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: '[C] [freeSub] D🔴🇭🇰hos[🧩🎵🎮✈️]_dokng.com_5ff4aac0 | 813ms'
+- cipher: chacha20-ietf-poly1305
+  name: '[C] [NoMoreWalls] 🇭🇰[www.v2nodes.com] ss-HK-1625... #1 | 719ms'
+  password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
+  port: 3443
+  server: 38.207.142.92
+  type: ss
+- name: '[C] [ermaozi] 🇭🇰 香港 | HKG | 832ms'
+  server: 103.73.67.112
+  port: 8402
+  type: hysteria2
+  password: c877423b-e4de-4dfc-a256-58fb77d3e0bf
+  auth: c877423b-e4de-4dfc-a256-58fb77d3e0bf
+  skip-cert-verify: true
+- name: '[C] [freeSub] D🔴🇭🇰hos[🧩🎵🎮✈️]_dokng.com_5ff4aac0 | 990ms'
   password: null
   port: 443
   server: fan.240104.xyz
@@ -519,24 +506,44 @@ proxies:
   tls: true
   type: http
   username: null
-- name: '[C] [freeSub] D🔴🇭🇰hos_dokng.com_7c4ba016 | 910ms'
-  password: '123'
-  port: 8888
-  server: 47.243.225.10
+- name: '[C] [ermaozi] 🇸🇬SG_1|1.8MB/s | 999ms'
+  port: 9443
+  server: 149.88.99.209
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
+- name: '[C] [zhuhaiuk] HK - zhuhai.uk | 1075ms'
   type: socks5
-  username: '123'
-- name: '[C] [zhuhaiuk] HK - zhuhai.uk 02 | 1016ms'
+  server: 47.242.19.215
+  port: 8899
+  username: admin
+  password: admin
+- name: '[C] [freeSub] C🟠🇭🇰hos_dokng.com_77cc46e4 | 1087ms'
+  password: '6666'
+  port: 6666
+  server: 8.210.222.7
   type: socks5
-  server: 2.26.204.46
-  port: 31003
-  username: socks
-  password: pLBgZ2mOWDopvTI6CUWu5ZkI
-- name: '[C] 🇭🇰 香港 03 | clashfree.cc'
-  type: ss
-  server: 151.247.44.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  username: '6666'
+- name: '[C] [freeSub] D🔴🇸🇬hos[🎵]_dokng.com_c8c444fd | 1186ms'
+  password: c0a34a
+  port: 62000
+  server: 66.80.2.252
+  type: socks5
+  username: usereb7d
+- name: '[B] [ermaozi] 🇹🇼 🇨🇳 台湾 | TWN | 1970ms'
+  server: tw.wuotanz.xyz
+  port: 443
+  type: trojan
+  password: 9fee1c7e-4392-4ae2-8366-32b113b80c8b
+  sni: tw.wuotanz.xyz
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: ''
+    headers:
+      Host: tw.wuotanz.xyz
   udp: true
 proxy-groups:
 - name: 节点选择
@@ -553,83 +560,88 @@ proxy-groups:
 - name: AI-固定优选
   type: select
   proxies:
-  - '[A] 台湾 3-6MB/s 788061'
+  - '[B] 新加坡 1-3MB/s e6f1f4'
+  - '[B] 新加坡 1-3MB/s 0b994a'
   - '[B] 新加坡 1-3MB/s d59570'
   - '[B] 新加坡 1-3MB/s 37d604'
-  - '[B] 新加坡 <1MB/s 0b994a'
-  - '[A] 🇸🇬SG_1|1.8MB/s'
-  - '[B] 🇯🇵 日本 04'
-  - '[B] 🇯🇵 日本 11'
+  - '[A] 美国 1-3MB/s ca60a1'
+  - '[A] 🇹🇼TW_1|2.7MB/s'
+  - '[A] JP - zhuhai.uk 02'
+  - '[A] JP - zhuhai.uk 03'
+  - '[B] 🇯🇵 日本 08'
+  - '[B] 🇯🇵 日本 10'
+  - '[B] [ermaozi] 🇹🇼 🇨🇳 台湾 | TWN | 1970ms'
 - name: 日常-自动最快
   type: url-test
   proxies:
-  - '[A] 台湾 3-6MB/s 788061'
-  - '[B] 芬兰 3-6MB/s 627e9a'
+  - '[B] 新加坡 1-3MB/s e6f1f4'
+  - '[C] 新加坡 1-3MB/s c65833'
+  - '[B] 新加坡 1-3MB/s 0b994a'
+  - '[C] 新加坡 1-3MB/s 53164c'
   - '[B] 新加坡 1-3MB/s d59570'
   - '[B] 新加坡 1-3MB/s 37d604'
   - '[C] 巴西 1-3MB/s f28340'
-  - '[C] 德国 1-3MB/s a72af6'
-  - '[C] 德国 1-3MB/s 0d020c'
+  - '[C] 加拿大 1-3MB/s 0fad11'
   - '[C] 德国 1-3MB/s ac79fd'
-  - '[C] 德国 1-3MB/s 61aee7'
   - '[C] 德国 1-3MB/s fd2356'
-  - '[C] 法国 1-3MB/s 03f798'
-  - '[C] 法国 1-3MB/s 67b649'
-  - '[C] 法国 1-3MB/s cba865'
+  - '[C] 德国 1-3MB/s b73867'
+  - '[C] 德国 1-3MB/s 61aee7'
   - '[C] 法国 1-3MB/s adc915'
+  - '[C] 法国 1-3MB/s cba865'
   - '[C] 法国 1-3MB/s 092651'
-  - '[C] 美国 1-3MB/s 48fa67'
-  - '[C] 美国 1-3MB/s b59586'
-  - '[C] 美国 1-3MB/s e738c4'
-  - '[C] 美国 1-3MB/s 6b31c0'
-  - '[C] 美国 1-3MB/s 55e5dd'
+  - '[C] 法国 1-3MB/s 391242'
+  - '[B] 法国 1-3MB/s 3539f1'
+  - '[C] 英国 1-3MB/s 641d95'
+  - '[A] 美国 1-3MB/s ca60a1'
+  - '[C] 美国 1-3MB/s e3a32f'
   - '[C] 美国 1-3MB/s 6d6f02'
-  - '[C] 美国 1-3MB/s 92bc2e'
-  - '[C] 美国 1-3MB/s fb5e2f'
-  - '[C] 美国 1-3MB/s ded36b'
-  - '[C] 美国 1-3MB/s 86eda7'
-  - '[C] 美国 1-3MB/s 9c58d8'
-  - '[C] 美国 1-3MB/s b91c8c'
-  - '[C] 美国 1-3MB/s 518e03'
-  - '[C] 美国 1-3MB/s e4d245'
-  - '[C] 美国 1-3MB/s faf754'
-  - '[C] 美国 1-3MB/s 5882b4'
-  - '[C] 美国 1-3MB/s 8c441a'
-  - '[C] 美国 1-3MB/s 73572c'
   - '[C] 美国 1-3MB/s 12a108'
-  - '[C] 美国 1-3MB/s 7406cb'
-  - '[C] 新加坡 <1MB/s 53164c'
-  - '[B] 新加坡 <1MB/s 0b994a'
-  - '[A] 🇸🇬SG_1|1.8MB/s'
-  - '[C] 🇯🇵JP_2|1.6MB/s'
-  - '[C] 🇯🇵JP_3|2.0MB/s'
-  - '[C] 🇯🇵JP_4|4.2MB/s'
+  - '[C] 美国 1-3MB/s 86eda7'
+  - '[C] 美国 1-3MB/s faf754'
+  - '[C] 美国 1-3MB/s b59586'
+  - '[C] 美国 1-3MB/s 8c441a'
+  - '[C] 美国 1-3MB/s 5882b4'
+  - '[C] 美国 1-3MB/s 48fa67'
+  - '[C] 美国 1-3MB/s 6b31c0'
+  - '[C] 美国 1-3MB/s fb5e2f'
+  - '[C] 美国 1-3MB/s 0d2d7a'
+  - '[C] 美国 1-3MB/s ded36b'
+  - '[C] 美国 1-3MB/s e738c4'
+  - '[C] 美国 1-3MB/s b91c8c'
+  - '[C] 美国 1-3MB/s 73572c'
+  - '[C] 美国 1-3MB/s 92bc2e'
+  - '[C] 美国 1-3MB/s e4d245'
+  - '[C] 美国 1-3MB/s 518e03'
+  - '[A] 🇹🇼TW_1|2.7MB/s'
   - '[C] JP - zhuhai.uk'
+  - '[A] JP - zhuhai.uk 02'
   - '[C] HK - zhuhai.uk'
-  - '[C] SG - zhuhai.uk'
-  - '[C] SG - zhuhai.uk 02'
+  - '[C] HK - zhuhai.uk 02'
+  - '[A] JP - zhuhai.uk 03'
   - '[C] 🇯🇵 日本 01'
+  - '[C] 🇯🇵 日本 02'
   - '[C] 🇯🇵 日本 03'
-  - '[B] 🇯🇵 日本 04'
+  - '[C] 🇯🇵 日本 04'
   - '[C] 🇯🇵 日本 05'
+  - '[C] 🇯🇵 日本 06'
+  - '[C] 🇯🇵 日本 07'
   - '[C] 🇸🇬 新加坡 01'
+  - '[B] 🇯🇵 日本 08'
   - '[C] 🇸🇬 新加坡 02'
-  - '[C] 🇯🇵 日本 08'
-  - '[C] 🇯🇵 日本 09'
-  - '[C] 🇭🇰 香港 01'
-  - '[C] 🇯🇵 日本 10'
-  - '[C] 🇸🇬 新加坡 03'
-  - '[C] 🇸🇬 新加坡 04'
-  - '[B] 🇯🇵 日本 11'
+  - '[B] 🇯🇵 日本 10'
   - '[C] 🇭🇰 香港 02'
-  - '[C] [Eternity] 🇨🇳TW-136.176.200.9-0197 | 65.747MB | 324ms'
-  - '[C] [Eternity] 🇨🇳TW-136.176.200.18-0311 | 68.147MB | 330ms'
-  - '[C] [ermaozi] 新加坡3|@ripaojiedian | 510ms'
-  - '[C] [ermaozi] ProxyPool | 🇭🇰 香港 | HKG 2 | 622ms'
-  - '[C] [freeSub] D🔴🇭🇰hos[🧩🎵🎮✈️]_dokng.com_5ff4aac0 | 813ms'
-  - '[C] [freeSub] D🔴🇭🇰hos_dokng.com_7c4ba016 | 910ms'
-  - '[C] [zhuhaiuk] HK - zhuhai.uk 02 | 1016ms'
-  - '[C] 🇭🇰 香港 03 | clashfree.cc'
+  - '[C] 🇸🇬 新加坡 03'
+  - '[C] [Eternity] 🇨🇳TW-136.176.200.18-0220 | 87.357MB | 409ms'
+  - '[C] [Eternity] 🇨🇳TW-136.176.200.9-0222 | 70.902MB | 410ms'
+  - '[C] [ermaozi] 🇸🇬[www.v2nodes.com] ss-SG-1615... #1 | 598ms'
+  - '[C] [NoMoreWalls] 🇭🇰[www.v2nodes.com] ss-HK-1625... #1 | 719ms'
+  - '[C] [ermaozi] 🇭🇰 香港 | HKG | 832ms'
+  - '[C] [freeSub] D🔴🇭🇰hos[🧩🎵🎮✈️]_dokng.com_5ff4aac0 | 990ms'
+  - '[C] [ermaozi] 🇸🇬SG_1|1.8MB/s | 999ms'
+  - '[C] [zhuhaiuk] HK - zhuhai.uk | 1075ms'
+  - '[C] [freeSub] C🟠🇭🇰hos_dokng.com_77cc46e4 | 1087ms'
+  - '[C] [freeSub] D🔴🇸🇬hos[🎵]_dokng.com_c8c444fd | 1186ms'
+  - '[B] [ermaozi] 🇹🇼 🇨🇳 台湾 | TWN | 1970ms'
   url: https://www.gstatic.com/generate_204
   interval: 600
   tolerance: 80
@@ -637,26 +649,26 @@ proxy-groups:
 - name: 美国-自动
   type: url-test
   proxies:
-  - '[C] 美国 1-3MB/s 48fa67'
-  - '[C] 美国 1-3MB/s b59586'
-  - '[C] 美国 1-3MB/s e738c4'
-  - '[C] 美国 1-3MB/s 6b31c0'
-  - '[C] 美国 1-3MB/s 55e5dd'
+  - '[A] 美国 1-3MB/s ca60a1'
+  - '[C] 美国 1-3MB/s e3a32f'
   - '[C] 美国 1-3MB/s 6d6f02'
-  - '[C] 美国 1-3MB/s 92bc2e'
-  - '[C] 美国 1-3MB/s fb5e2f'
-  - '[C] 美国 1-3MB/s ded36b'
-  - '[C] 美国 1-3MB/s 86eda7'
-  - '[C] 美国 1-3MB/s 9c58d8'
-  - '[C] 美国 1-3MB/s b91c8c'
-  - '[C] 美国 1-3MB/s 518e03'
-  - '[C] 美国 1-3MB/s e4d245'
-  - '[C] 美国 1-3MB/s faf754'
-  - '[C] 美国 1-3MB/s 5882b4'
-  - '[C] 美国 1-3MB/s 8c441a'
-  - '[C] 美国 1-3MB/s 73572c'
   - '[C] 美国 1-3MB/s 12a108'
-  - '[C] 美国 1-3MB/s 7406cb'
+  - '[C] 美国 1-3MB/s 86eda7'
+  - '[C] 美国 1-3MB/s faf754'
+  - '[C] 美国 1-3MB/s b59586'
+  - '[C] 美国 1-3MB/s 8c441a'
+  - '[C] 美国 1-3MB/s 5882b4'
+  - '[C] 美国 1-3MB/s 48fa67'
+  - '[C] 美国 1-3MB/s 6b31c0'
+  - '[C] 美国 1-3MB/s fb5e2f'
+  - '[C] 美国 1-3MB/s 0d2d7a'
+  - '[C] 美国 1-3MB/s ded36b'
+  - '[C] 美国 1-3MB/s e738c4'
+  - '[C] 美国 1-3MB/s b91c8c'
+  - '[C] 美国 1-3MB/s 73572c'
+  - '[C] 美国 1-3MB/s 92bc2e'
+  - '[C] 美国 1-3MB/s e4d245'
+  - '[C] 美国 1-3MB/s 518e03'
   url: https://www.gstatic.com/generate_204
   interval: 600
   tolerance: 80
@@ -664,18 +676,18 @@ proxy-groups:
 - name: 新加坡-自动
   type: url-test
   proxies:
+  - '[B] 新加坡 1-3MB/s e6f1f4'
+  - '[C] 新加坡 1-3MB/s c65833'
+  - '[B] 新加坡 1-3MB/s 0b994a'
+  - '[C] 新加坡 1-3MB/s 53164c'
   - '[B] 新加坡 1-3MB/s d59570'
   - '[B] 新加坡 1-3MB/s 37d604'
-  - '[C] 新加坡 <1MB/s 53164c'
-  - '[B] 新加坡 <1MB/s 0b994a'
-  - '[A] 🇸🇬SG_1|1.8MB/s'
-  - '[C] SG - zhuhai.uk'
-  - '[C] SG - zhuhai.uk 02'
   - '[C] 🇸🇬 新加坡 01'
   - '[C] 🇸🇬 新加坡 02'
   - '[C] 🇸🇬 新加坡 03'
-  - '[C] 🇸🇬 新加坡 04'
-  - '[C] [ermaozi] 新加坡3|@ripaojiedian | 510ms'
+  - '[C] [ermaozi] 🇸🇬[www.v2nodes.com] ss-SG-1615... #1 | 598ms'
+  - '[C] [ermaozi] 🇸🇬SG_1|1.8MB/s | 999ms'
+  - '[C] [freeSub] D🔴🇸🇬hos[🎵]_dokng.com_c8c444fd | 1186ms'
   url: https://www.gstatic.com/generate_204
   interval: 600
   tolerance: 80
@@ -683,18 +695,18 @@ proxy-groups:
 - name: 日本-自动
   type: url-test
   proxies:
-  - '[C] 🇯🇵JP_2|1.6MB/s'
-  - '[C] 🇯🇵JP_3|2.0MB/s'
-  - '[C] 🇯🇵JP_4|4.2MB/s'
   - '[C] JP - zhuhai.uk'
+  - '[A] JP - zhuhai.uk 02'
+  - '[A] JP - zhuhai.uk 03'
   - '[C] 🇯🇵 日本 01'
+  - '[C] 🇯🇵 日本 02'
   - '[C] 🇯🇵 日本 03'
-  - '[B] 🇯🇵 日本 04'
+  - '[C] 🇯🇵 日本 04'
   - '[C] 🇯🇵 日本 05'
-  - '[C] 🇯🇵 日本 08'
-  - '[C] 🇯🇵 日本 09'
-  - '[C] 🇯🇵 日本 10'
-  - '[B] 🇯🇵 日本 11'
+  - '[C] 🇯🇵 日本 06'
+  - '[C] 🇯🇵 日本 07'
+  - '[B] 🇯🇵 日本 08'
+  - '[B] 🇯🇵 日本 10'
   url: https://www.gstatic.com/generate_204
   interval: 600
   tolerance: 80
@@ -702,9 +714,10 @@ proxy-groups:
 - name: 台湾-自动
   type: url-test
   proxies:
-  - '[A] 台湾 3-6MB/s 788061'
-  - '[C] [Eternity] 🇨🇳TW-136.176.200.9-0197 | 65.747MB | 324ms'
-  - '[C] [Eternity] 🇨🇳TW-136.176.200.18-0311 | 68.147MB | 330ms'
+  - '[A] 🇹🇼TW_1|2.7MB/s'
+  - '[C] [Eternity] 🇨🇳TW-136.176.200.18-0220 | 87.357MB | 409ms'
+  - '[C] [Eternity] 🇨🇳TW-136.176.200.9-0222 | 70.902MB | 410ms'
+  - '[B] [ermaozi] 🇹🇼 🇨🇳 台湾 | TWN | 1970ms'
   url: https://www.gstatic.com/generate_204
   interval: 600
   tolerance: 80
@@ -713,13 +726,13 @@ proxy-groups:
   type: url-test
   proxies:
   - '[C] HK - zhuhai.uk'
-  - '[C] 🇭🇰 香港 01'
+  - '[C] HK - zhuhai.uk 02'
   - '[C] 🇭🇰 香港 02'
-  - '[C] [ermaozi] ProxyPool | 🇭🇰 香港 | HKG 2 | 622ms'
-  - '[C] [freeSub] D🔴🇭🇰hos[🧩🎵🎮✈️]_dokng.com_5ff4aac0 | 813ms'
-  - '[C] [freeSub] D🔴🇭🇰hos_dokng.com_7c4ba016 | 910ms'
-  - '[C] [zhuhaiuk] HK - zhuhai.uk 02 | 1016ms'
-  - '[C] 🇭🇰 香港 03 | clashfree.cc'
+  - '[C] [NoMoreWalls] 🇭🇰[www.v2nodes.com] ss-HK-1625... #1 | 719ms'
+  - '[C] [ermaozi] 🇭🇰 香港 | HKG | 832ms'
+  - '[C] [freeSub] D🔴🇭🇰hos[🧩🎵🎮✈️]_dokng.com_5ff4aac0 | 990ms'
+  - '[C] [zhuhaiuk] HK - zhuhai.uk | 1075ms'
+  - '[C] [freeSub] C🟠🇭🇰hos_dokng.com_77cc46e4 | 1087ms'
   url: https://www.gstatic.com/generate_204
   interval: 600
   tolerance: 80
