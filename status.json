@@ -1,13 +1,13 @@
 {
- "date": "2026-12-26 18:55",
- "fetched": 1490,
- "deduped": 1011,
- "alive": 772,
- "kept": 63,
+ "date": "2026-12-27 06:36",
+ "fetched": 1579,
+ "deduped": 1029,
+ "alive": 837,
+ "kept": 65,
  "grades": {
-  "C": 45,
-  "B": 10,
-  "A": 8
+  "C": 47,
+  "B": 11,
+  "A": 7
  },
  "regions": {
   "SG": 12,
@@ -18,22 +18,22 @@
   "GB": 2,
   "US": 20,
   "JP": 12,
-  "TW": 3,
-  "HK": 4
+  "HK": 8,
+  "TW": 1
  },
  "sources": {
   "lemonnova": 72,
   "f0rc3run": 0,
   "free18": 4,
   "jiedianshouce": 20,
-  "shaoyouvip": 13,
-  "xrayvip": 18,
+  "shaoyouvip": 101,
+  "xrayvip": 26,
   "vless-app": 110,
-  "zhuhaiuk": 32,
-  "haiwanai": 118,
-  "passionsu": 577,
+  "zhuhaiuk": 28,
+  "haiwanai": 160,
+  "passionsu": 596,
   "awesome-vpn": 46,
-  "proxypool": 383,
+  "proxypool": 319,
   "clashfree": 60,
   "freenode": 37
  }
